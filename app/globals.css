@@ -395,3 +395,56 @@ select { cursor: pointer; }
   .home-tool-card > p { font-size: 11px; }
   .open-tool { font-size: 11px; min-height: 39px; }
 }
+
+/* Homepage v4 — faithful compact tool directory */
+.directory-page { background: #f5f7fc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; min-height: 100vh; }
+.directory-shell { margin: 0 auto; max-width: 980px; padding: 34px 24px 54px; }
+.directory-header { align-items: center; display: flex; flex-direction: column; padding: 10px 0 34px; text-align: center; }
+.directory-header .brand-lockup { margin-bottom: 12px; }
+.directory-header .brand-wordmark { font-size: 22px; letter-spacing: -0.045em; }
+.directory-header .brand-glyph { height: 35px; width: 35px; }
+.directory-header > p { background: #eef3ff; border-radius: 8px; color: #626b7c; font-size: 13px; line-height: 1.5; margin: 0 0 22px; padding: 8px 14px; width: 100%; }
+.directory-search { align-items: center; background: white; border: 1px solid #d8dce5; border-radius: 9px; display: flex; height: 52px; padding: 0 15px; transition: border-color 160ms ease, box-shadow 160ms ease; width: 100%; }
+.directory-search:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(40, 85, 231, 0.1); }
+.directory-search > svg { color: #858b98; flex: 0 0 auto; }
+.directory-search input { border: 0; box-shadow: none; font-family: inherit; font-size: 15px; margin: 0; padding: 0 11px; }
+.directory-search input:focus { border: 0; box-shadow: none; }
+.directory-search kbd { background: #f2f4f8; border: 1px solid #e1e4ea; border-radius: 5px; color: #7a8190; font: 11px var(--font-geist-mono), monospace; padding: 3px 6px; }
+.directory-group { margin-top: 30px; }
+.directory-heading { align-items: center; display: flex; justify-content: space-between; margin-bottom: 12px; }
+.directory-heading h2 { font-family: inherit; font-size: 21px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
+.directory-heading > span { color: #9298a4; font-size: 12px; }
+.directory-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.directory-card { background: white; border: 1px solid rgba(40, 48, 67, 0.06); border-radius: 13px; box-shadow: 0 4px 16px rgba(37, 48, 78, 0.045); min-height: 168px; padding: 20px; transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease; }
+.directory-card:hover { border-color: rgba(40, 85, 231, 0.3); box-shadow: 0 10px 24px rgba(37, 48, 78, 0.09); transform: translateY(-2px); }
+.directory-card:focus-visible { outline: 3px solid rgba(40, 85, 231, 0.35); outline-offset: 2px; }
+.directory-dot { border-radius: 50%; display: block; height: 27px; margin-bottom: 17px; width: 27px; }
+.directory-dot.blue { background: #2f6fea; }.directory-dot.yellow { background: #7a41eb; }.directory-dot.coral { background: #15a0c4; }.directory-dot.mint { background: #16a181; }.directory-dot.violet { background: #f05a19; }.directory-dot.green { background: #e72d79; }
+.directory-card h3 { font-family: inherit; font-size: 18px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.22; margin: 0 0 7px; }
+.directory-card p { color: #687080; font-size: 13px; line-height: 1.48; margin: 0; max-width: 390px; }
+.directory-empty { background: white; border-radius: 13px; padding: 42px 24px; text-align: center; }
+.directory-empty strong { font-size: 19px; }
+.directory-empty p { color: #727987; font-size: 13px; }
+.directory-empty button { background: var(--ink); border: 0; border-radius: 8px; color: white; cursor: pointer; font: inherit; font-size: 13px; padding: 11px 16px; }
+.directory-footer { border-top: 1px solid #dfe3eb; display: flex; justify-content: space-between; margin-top: 42px; min-height: auto; padding: 22px 0 0; }
+.directory-footer p { color: #747b88; font-size: 12px; margin: 0; }
+.directory-footer strong { color: var(--ink); }
+
+@media (max-width: 560px) {
+  .directory-shell { padding: 18px 13px 38px; }
+  .directory-header { padding-bottom: 10px; }
+  .directory-header .brand-lockup { margin-bottom: 9px; }
+  .directory-header .brand-wordmark { font-size: 19px; }
+  .directory-header .brand-glyph { height: 31px; width: 31px; }
+  .directory-header > p { font-size: 12px; margin-bottom: 16px; padding: 7px 10px; }
+  .directory-search { height: 48px; }
+  .directory-group { margin-top: 24px; }
+  .directory-heading { margin-bottom: 10px; }
+  .directory-heading h2 { font-size: 19px; }
+  .directory-grid { gap: 9px; }
+  .directory-card { border-radius: 12px; min-height: 152px; padding: 14px 12px; }
+  .directory-dot { height: 24px; margin-bottom: 13px; width: 24px; }
+  .directory-card h3 { font-size: 16px; margin-bottom: 6px; }
+  .directory-card p { font-size: 12px; line-height: 1.42; }
+  .directory-footer { align-items: flex-start; flex-direction: column; gap: 7px; }
+}

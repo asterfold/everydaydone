@@ -1,44 +1,45 @@
 **Source visual truth**
 
-- `/tmp/codex-remote-attachments/01a02731-2d43-7561-ab5e-738824f8a5d7/7aacbb82-b302-4ddb-8656-a80089ae79e1/1-Photo-1.jpg`
+- `/tmp/codex-remote-attachments/01a02731-2d43-7561-ab5e-738824f8a5d7/e0163eb3-109f-452f-a093-c930bff42d08/1-Photo-1.jpg`
 - Source pixels: 418 × 1280.
-- Intended use: layout and density reference, not a literal brand or language clone.
+- Intended use: faithful homepage layout, density and typography reference; not a literal brand or language clone.
 
 **Implementation evidence**
 
-- Mobile viewport: `/Users/minghao/Documents/New project/everydaydone/implementation-home-mobile-final.png`
-- Desktop viewport: `/Users/minghao/Documents/New project/everydaydone/implementation-home-desktop.png`
-- Currency detail: `/Users/minghao/Documents/New project/everydaydone/implementation-currency-desktop.png`
-- Side-by-side mobile comparison: `/Users/minghao/Documents/New project/everydaydone/design-comparison-mobile.png`
-- Mobile implementation pixels and CSS viewport: 418 × 1280 at device scale factor 1.
-- Desktop implementation pixels and CSS viewport: 1440 × 1000 at device scale factor 1.
-- State: homepage at scroll position 0 with no search query; currency page with 100 AUD to CNY.
+- Mobile viewport: `/Users/minghao/Documents/New project/everydaydone/implementation-home-mobile-v4.png`
+- Desktop viewport: `/Users/minghao/Documents/New project/everydaydone/implementation-home-desktop-v4.png`
+- Side-by-side mobile comparison: `/Users/minghao/Documents/New project/everydaydone/design-comparison-mobile-v4.png`
+- Mobile implementation: 418 × 1280 CSS pixels at device scale factor 1.
+- Desktop implementation: 1440 × 1000 CSS pixels at device scale factor 1.
+- State: homepage at scroll position 0 with no search query.
 
 **Full-view comparison evidence**
 
-- The implementation follows the reference's tools-first structure: compact brand area, immediately visible search, clear section heading, two-column mobile tool grid, restrained cool-grey background, white cards, short descriptions and colored tool identifiers.
-- The implementation intentionally adds a short product introduction and full wordmark because this is a public website rather than an embedded mini-app. The introduction remains compact enough that the first four tools appear in the initial 418 × 1280 viewport.
-- Desktop expands the same hierarchy to a three-column grid without introducing unrelated dashboard navigation.
+- The homepage now follows the reference structure directly: compact centered brand, one-line privacy notice, full-width search, repeated category headings and a two-column grid of small white tool cards.
+- The previous marketing hero, oversized display headline and flat all-tools section were removed.
+- All six tools are visible in the initial 418 × 1280 mobile viewport without horizontal overflow.
+- Desktop preserves the same two-column directory hierarchy inside a restrained 980px container instead of turning into a marketing landing page.
 
 **Focused region comparison evidence**
 
-- Header/search: visible at the top, keyboard-focusable, high-contrast, and aligned to the reference's search-first behavior.
-- Tool cards: title, description, category and primary action remain legible at 418px; no horizontal overflow was observed.
-- Tool detail: the currency page shows a distinct workspace plus detailed use cases, output explanation, named source, refresh cadence and limitations in the left rail.
+- Header: the logo and wordmark are compact and centered, with the privacy statement immediately below.
+- Search: the first interactive control is prominent and uses the same full-row treatment as the reference.
+- Categories: Money tools, File tools and Everyday tools are separate scan points rather than metadata hidden inside cards.
+- Cards: each card contains one recognition color, a clear tool name and one concrete description; no redundant button or feature-list noise.
 
 **Required fidelity surfaces**
 
-- Fonts and typography: Geist is retained but display sizing and weights were reduced to a compact utility hierarchy; card copy remains readable without oversized marketing typography.
-- Spacing and layout rhythm: mobile uses a 2-column grid, 10px card gaps and compact card heights; desktop uses consistent 14px gaps and three equal tracks.
-- Colors and visual tokens: the reference's light cool background and white surfaces are matched; cobalt is the single action accent, with tool colors used only for recognition.
-- Image quality and asset fidelity: the source contains no narrative imagery. UI icons use Phosphor icons; no placeholder artwork or improvised SVG assets are present.
-- Copy and content: every card states a concrete action and output. Search result count, empty state, privacy statements and tool-specific limitations are explicit.
+- Typography: the homepage uses the native system UI stack with restrained 12–22px sizes and moderate weight, removing the previous editorial display feel.
+- Spacing: 13px mobile page padding, 9px card gaps and compact 152px mobile cards closely reproduce the source density.
+- Color: cool grey-blue canvas, white cards, dark text and small categorical color dots mirror the source visual grammar.
+- Imagery: the source has no narrative imagery, so no decorative stock image or placeholder asset is introduced.
+- Responsive behavior: two columns are retained on mobile and desktop; content remains readable at 418px and no horizontal scroll was observed.
 
 **Interaction verification**
 
-- Search filtered `PDF` to one result and returned to all six tools after clearing.
-- Currency returned CNY 481.74 for 100 AUD with ECB source and publication date visible.
-- GST, date, fuel, PDF merge, PDF rearrangement and image compression flows completed with expected visible results.
+- Searching `currency` shows one result: Currency Converter.
+- Clearing the query restores three groups and six cards.
+- Tool cards remain direct links to their existing detailed tool pages.
 - Browser console errors: none.
 
 **Findings**
@@ -47,12 +48,8 @@
 
 **Comparison history**
 
-- First mobile capture: the introductory headline consumed too much of the viewport compared with the reference.
-- Fix: reduced the homepage hero from a marketing-scale composition to a compact utility introduction and shortened card heights.
-- Post-fix evidence: `/Users/minghao/Documents/New project/everydaydone/implementation-home-mobile-final.png`; four tools are visible in the initial viewport and search remains the first interactive control.
-
-**Follow-up polish**
-
-- P3: if the catalogue grows beyond roughly 12 tools, add category headings or filters while preserving the same two-column mobile density.
+- Previous implementation: a large marketing hero and three-column desktop catalogue did not match the reference's compact utility-directory character.
+- Fix: removed the hero, switched the homepage to system typography, grouped tools by purpose and implemented repeated two-column compact cards.
+- Post-fix evidence: `/Users/minghao/Documents/New project/everydaydone/design-comparison-mobile-v4.png`.
 
 final result: passed

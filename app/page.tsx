@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, MagnifyingGlass } from '@phosphor-icons/react';
+import { MagnifyingGlass } from '@phosphor-icons/react';
 import Brand from './brand';
 
 const tools = [
@@ -11,6 +11,12 @@ const tools = [
   { title: 'Image Compressor', description: 'Resize an image, reduce its file size and convert its format.', features: ['JPG, PNG and WebP', 'Choose width and quality'], category: 'Files', mark: 'IMG', accent: 'mint', href: '/tools/image-compressor', keywords: 'photo resize compress convert quality' },
   { title: 'Date Calculator', description: 'Find the gap between dates, your exact age or weekdays in a period.', features: ['Days and complete weeks', 'Exact age and weekday count'], category: 'Everyday', mark: '31', accent: 'violet', href: '/tools/date-calculator', keywords: 'age birthday weekdays workdays calendar difference' },
   { title: 'Fuel Cost Calculator', description: 'Estimate fuel needed, total trip cost and each person’s share.', features: ['Distance and consumption estimate', 'Split costs between travellers'], category: 'Everyday', mark: 'KM', accent: 'green', href: '/tools/fuel-cost-calculator', keywords: 'petrol trip car distance litres split' },
+];
+
+const toolGroups = [
+  { category: 'Money', title: 'Money tools' },
+  { category: 'Files', title: 'File tools' },
+  { category: 'Everyday', title: 'Everyday tools' },
 ];
 
 export default function Home() {
@@ -33,56 +39,34 @@ export default function Home() {
   }, [query]);
 
   return (
-    <main className="home-page">
-      <header className="home-header">
-        <Brand />
-        <label className="header-search">
-          <MagnifyingGlass size={18} aria-hidden="true" />
-          <input ref={searchRef} onChange={(event) => setQuery(event.target.value)} placeholder="Search tools" type="search" value={query} />
-          <kbd>/</kbd>
-        </label>
-        <span className="no-account"><i aria-hidden="true" /> No account needed</span>
-      </header>
+    <main className="home-page directory-page">
+      <div className="directory-shell">
+        <header className="directory-header">
+          <Brand />
+          <p>Free everyday tools. PDFs and images are processed on your device and are not uploaded.</p>
+          <label className="directory-search">
+            <MagnifyingGlass size={19} aria-hidden="true" />
+            <input ref={searchRef} onChange={(event) => setQuery(event.target.value)} placeholder="Search tools" type="search" value={query} />
+            <kbd>/</kbd>
+          </label>
+        </header>
 
-      <section className="home-hero">
-        <div>
-          <p className="home-kicker">Everyday utilities · No sign-up</p>
-          <h1>Simple tools for<br /><em>everyday jobs.</em></h1>
-        </div>
-        <div className="hero-side">
-          <p>Quick calculators and private file helpers for the small jobs that should not need a complicated app.</p>
-        </div>
-      </section>
+        {query ? (
+          <section className="directory-group">
+            <div className="directory-heading"><h2>Search results</h2><span>{filteredTools.length}</span></div>
+            {filteredTools.length > 0 ? <div className="directory-grid">{filteredTools.map((tool) => <ToolCard key={tool.title} tool={tool} />)}</div> : <div className="directory-empty"><strong>No matching tool yet</strong><p>Try “PDF”, “money”, “date” or “image”.</p><button onClick={() => setQuery('')} type="button">Clear search</button></div>}
+          </section>
+        ) : toolGroups.map((group) => {
+          const groupTools = tools.filter((tool) => tool.category === group.category);
+          return <section className="directory-group" key={group.category}><div className="directory-heading"><h2>{group.title}</h2><span>{groupTools.length}</span></div><div className="directory-grid">{groupTools.map((tool) => <ToolCard key={tool.title} tool={tool} />)}</div></section>;
+        })}
 
-      <section className="home-tools" id="tools">
-        <div className="home-section-heading">
-          <div><span className="section-number">01</span><h2>{query ? 'Search results' : 'All tools'}</h2></div>
-          <p>{filteredTools.length} {filteredTools.length === 1 ? 'tool' : 'tools'} {query ? `matching “${query}”` : 'ready to use'}</p>
-        </div>
-        <div className="home-tool-grid">
-          {filteredTools.map((tool) => (
-            <a className="home-tool-card" href={tool.href} key={tool.title}>
-              <div className="home-card-top">
-                <div className={`tool-mark ${tool.accent}`} aria-hidden="true">{tool.mark}</div>
-                <div className="home-card-badges"><span>{tool.category}</span>{tool.popular && <b>Popular</b>}</div>
-              </div>
-              <h3>{tool.title}</h3>
-              <p>{tool.description}</p>
-              <ul>{tool.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-              <span className="open-tool">Open tool <ArrowRight size={19} weight="bold" aria-hidden="true" /></span>
-            </a>
-          ))}
-        </div>
-        {filteredTools.length === 0 && <div className="no-tools"><strong>No matching tool yet.</strong><p>Try a simpler search such as “PDF”, “money”, “date” or “image”.</p><button onClick={() => setQuery('')} type="button">Clear search</button></div>}
-      </section>
-
-      <section className="trust-strip" aria-label="Product benefits">
-        <div><strong>Free to use</strong><span>No trial and no hidden payment step.</span></div>
-        <div><strong>No account</strong><span>Open a tool and use it immediately.</span></div>
-        <div><strong>Private files</strong><span>PDFs and images stay on your device.</span></div>
-      </section>
-
-      <footer className="home-footer"><Brand /><p>Everyday tasks, simply done.</p><p>Made for real life in Australia.</p></footer>
+        <footer className="directory-footer"><p><strong>6 tools</strong> · Free · No account required</p><p>Made for everyday life in Australia.</p></footer>
+      </div>
     </main>
   );
+}
+
+function ToolCard({ tool }: { tool: (typeof tools)[number] }) {
+  return <a className="directory-card" href={tool.href}><span className={`directory-dot ${tool.accent}`} aria-hidden="true" /><h3>{tool.title}</h3><p>{tool.description}</p></a>;
 }
