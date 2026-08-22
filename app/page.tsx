@@ -1,54 +1,79 @@
-/* Vinext's current Link prefetch runtime is unstable; full document links are intentional. */
-/* eslint-disable @next/next/no-html-link-for-pages */
+'use client';
+
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, MagnifyingGlass } from '@phosphor-icons/react';
+import Brand from './brand';
 
 const tools = [
-  { title: 'GST Calculator', description: 'Add or remove 10% Australian GST.', example: '$100 + GST → $110', category: 'Money', mark: '%', accent: 'blue', href: '/tools/gst-calculator' },
-  { title: 'Currency Converter', description: 'Convert AUD and major currencies.', example: 'AUD ⇄ USD, CNY & more', category: 'Money', mark: 'A$', accent: 'yellow', href: '/tools/currency-converter', popular: true },
-  { title: 'PDF Tools', description: 'Merge, extract or rearrange PDF pages.', example: 'Processed privately', category: 'Files', mark: 'PDF', accent: 'coral', href: '/tools/pdf-tools', popular: true },
-  { title: 'Image Compressor', description: 'Make images smaller and easier to share.', example: 'JPG, PNG & WebP', category: 'Files', mark: 'IMG', accent: 'mint', href: '/tools/image-compressor' },
-  { title: 'Date Calculator', description: 'Work out age, days and weekdays.', example: 'Dates made simple', category: 'Everyday', mark: '31', accent: 'violet', href: '/tools/date-calculator' },
-  { title: 'Fuel Cost Calculator', description: 'Estimate a trip and split the cost.', example: 'Distance + fuel price', category: 'Everyday', mark: 'KM', accent: 'green', href: '/tools/fuel-cost-calculator' },
+  { title: 'GST Calculator', description: 'Add GST to a price or work backwards from a GST-inclusive total.', features: ['Add or remove 10% GST', 'See pre-tax, GST and total'], category: 'Money', mark: '%', accent: 'blue', href: '/tools/gst-calculator', keywords: 'tax australia invoice price' },
+  { title: 'Currency Converter', description: 'Convert AUD and eight major currencies using daily ECB reference rates.', features: ['Official daily reference data', 'Rate date shown with every result'], category: 'Money', mark: 'A$', accent: 'yellow', href: '/tools/currency-converter', popular: true, keywords: 'exchange fx usd cny eur gbp jpy nzd cad sgd' },
+  { title: 'PDF Tools', description: 'Combine several PDFs or keep and reorder only the pages you need.', features: ['Merge multiple PDF files', 'Extract and rearrange pages'], category: 'Files', mark: 'PDF', accent: 'coral', href: '/tools/pdf-tools', popular: true, keywords: 'merge extract pages arrange document' },
+  { title: 'Image Compressor', description: 'Resize an image, reduce its file size and convert its format.', features: ['JPG, PNG and WebP', 'Choose width and quality'], category: 'Files', mark: 'IMG', accent: 'mint', href: '/tools/image-compressor', keywords: 'photo resize compress convert quality' },
+  { title: 'Date Calculator', description: 'Find the gap between dates, your exact age or weekdays in a period.', features: ['Days and complete weeks', 'Exact age and weekday count'], category: 'Everyday', mark: '31', accent: 'violet', href: '/tools/date-calculator', keywords: 'age birthday weekdays workdays calendar difference' },
+  { title: 'Fuel Cost Calculator', description: 'Estimate fuel needed, total trip cost and each person’s share.', features: ['Distance and consumption estimate', 'Split costs between travellers'], category: 'Everyday', mark: 'KM', accent: 'green', href: '/tools/fuel-cost-calculator', keywords: 'petrol trip car distance litres split' },
 ];
 
 export default function Home() {
+  const [query, setQuery] = useState('');
+  const searchRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const focusSearch = (event: KeyboardEvent) => {
+      if (event.key === '/' && document.activeElement?.tagName !== 'INPUT') {
+        event.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', focusSearch);
+    return () => window.removeEventListener('keydown', focusSearch);
+  }, []);
+  const filteredTools = useMemo(() => {
+    const search = query.trim().toLowerCase();
+    if (!search) return tools;
+    return tools.filter((tool) => `${tool.title} ${tool.description} ${tool.category} ${tool.keywords}`.toLowerCase().includes(search));
+  }, [query]);
+
   return (
     <main className="home-page">
       <header className="home-header">
-        <a className="brand" href="/" aria-label="EverydayDone home"><span className="brand-mark" aria-hidden="true">E</span><span>EverydayDone</span></a>
-        <nav aria-label="Tool categories"><a href="#tools">All tools</a><a href="#money">Money</a><a href="#files">Files</a><a href="#everyday">Everyday</a></nav>
+        <Brand />
+        <label className="header-search">
+          <MagnifyingGlass size={18} aria-hidden="true" />
+          <input ref={searchRef} onChange={(event) => setQuery(event.target.value)} placeholder="Search tools" type="search" value={query} />
+          <kbd>/</kbd>
+        </label>
         <span className="no-account"><i aria-hidden="true" /> No account needed</span>
       </header>
 
       <section className="home-hero">
         <div>
-          <p className="home-kicker">Free, simple everyday utilities</p>
-          <h1>Get the small<br />stuff <em>done.</em></h1>
+          <p className="home-kicker">Everyday utilities · No sign-up</p>
+          <h1>Simple tools for<br /><em>everyday jobs.</em></h1>
         </div>
         <div className="hero-side">
-          <p>Clear calculators and private file helpers. Choose what you need and start straight away.</p>
-          <a className="browse-button" href="#tools">Choose a tool <span aria-hidden="true">↓</span></a>
+          <p>Quick calculators and private file helpers for the small jobs that should not need a complicated app.</p>
         </div>
       </section>
 
       <section className="home-tools" id="tools">
         <div className="home-section-heading">
-          <div><span className="section-number">01</span><h2>Choose a tool</h2></div>
-          <p>Click any card to open it. Every tool is ready to use.</p>
+          <div><span className="section-number">01</span><h2>{query ? 'Search results' : 'All tools'}</h2></div>
+          <p>{filteredTools.length} {filteredTools.length === 1 ? 'tool' : 'tools'} {query ? `matching “${query}”` : 'ready to use'}</p>
         </div>
         <div className="home-tool-grid">
-          {tools.map((tool, index) => (
-            <a className="home-tool-card" href={tool.href} key={tool.title} id={index === 0 ? 'money' : index === 2 ? 'files' : index === 4 ? 'everyday' : undefined}>
+          {filteredTools.map((tool) => (
+            <a className="home-tool-card" href={tool.href} key={tool.title}>
               <div className="home-card-top">
                 <div className={`tool-mark ${tool.accent}`} aria-hidden="true">{tool.mark}</div>
                 <div className="home-card-badges"><span>{tool.category}</span>{tool.popular && <b>Popular</b>}</div>
               </div>
               <h3>{tool.title}</h3>
               <p>{tool.description}</p>
-              <small>{tool.example}</small>
-              <span className="open-tool">Open tool <b aria-hidden="true">→</b></span>
+              <ul>{tool.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+              <span className="open-tool">Open tool <ArrowRight size={19} weight="bold" aria-hidden="true" /></span>
             </a>
           ))}
         </div>
+        {filteredTools.length === 0 && <div className="no-tools"><strong>No matching tool yet.</strong><p>Try a simpler search such as “PDF”, “money”, “date” or “image”.</p><button onClick={() => setQuery('')} type="button">Clear search</button></div>}
       </section>
 
       <section className="trust-strip" aria-label="Product benefits">
@@ -57,7 +82,7 @@ export default function Home() {
         <div><strong>Private files</strong><span>PDFs and images stay on your device.</span></div>
       </section>
 
-      <footer className="home-footer"><a className="brand" href="/"><span className="brand-mark" aria-hidden="true">E</span><span>EverydayDone</span></a><p>Everyday tasks, simply done.</p><p>Made for real life in Australia.</p></footer>
+      <footer className="home-footer"><Brand /><p>Everyday tasks, simply done.</p><p>Made for real life in Australia.</p></footer>
     </main>
   );
 }

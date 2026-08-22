@@ -3,12 +3,12 @@ import { notFound } from 'next/navigation';
 import ToolWorkspace from './tool-workspace';
 
 const toolDetails = {
-  'gst-calculator': { title: 'GST Calculator', description: 'Add or remove Australian GST and see the full breakdown.', category: 'Money', mark: '%', accent: 'blue' },
-  'currency-converter': { title: 'Currency Converter', description: 'Convert AUD and major world currencies using current reference rates.', category: 'Money', mark: 'A$', accent: 'yellow' },
-  'pdf-tools': { title: 'PDF Tools', description: 'Merge, extract and rearrange PDF pages without uploading your files.', category: 'Files', mark: 'PDF', accent: 'coral' },
-  'image-compressor': { title: 'Image Compressor', description: 'Resize and compress an image directly in your browser.', category: 'Files', mark: 'IMG', accent: 'mint' },
-  'date-calculator': { title: 'Date Calculator', description: 'Calculate date differences, exact age and weekdays.', category: 'Everyday', mark: '31', accent: 'violet' },
-  'fuel-cost-calculator': { title: 'Fuel Cost Calculator', description: 'Estimate fuel, trip cost and the amount per person.', category: 'Everyday', mark: 'KM', accent: 'green' },
+  'gst-calculator': { title: 'GST Calculator', description: 'Add 10% Australian GST to a price or remove it from a GST-inclusive total, with every part of the calculation shown.', category: 'Money', mark: '%', accent: 'blue' },
+  'currency-converter': { title: 'Currency Converter', description: 'Convert between AUD and eight major currencies using the latest available European Central Bank daily reference rate.', category: 'Money', mark: 'A$', accent: 'yellow' },
+  'pdf-tools': { title: 'PDF Tools', description: 'Merge several PDFs, extract selected pages or change their order entirely in your browser without uploading the documents.', category: 'Files', mark: 'PDF', accent: 'coral' },
+  'image-compressor': { title: 'Image Compressor', description: 'Resize, compress and convert JPG, PNG or WebP images locally, then compare the original and new file sizes.', category: 'Files', mark: 'IMG', accent: 'mint' },
+  'date-calculator': { title: 'Date Calculator', description: 'Calculate the exact gap between two dates, a person’s age, or the number of Monday-to-Friday weekdays in a period.', category: 'Everyday', mark: '31', accent: 'violet' },
+  'fuel-cost-calculator': { title: 'Fuel Cost Calculator', description: 'Estimate litres needed and total trip cost from distance, fuel consumption and pump price, then split it between travellers.', category: 'Everyday', mark: 'KM', accent: 'green' },
 } as const;
 
 type Slug = keyof typeof toolDetails;
