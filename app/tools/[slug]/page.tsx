@@ -9,6 +9,10 @@ const toolDetails = {
   'image-compressor': { title: 'Image Compressor', description: 'Resize, compress and convert JPG, PNG or WebP images locally, then compare the original and new file sizes.', category: 'Files', mark: 'IMG', accent: 'mint' },
   'date-calculator': { title: 'Date Calculator', description: 'Calculate the exact gap between two dates, a person’s age, or the number of Monday-to-Friday weekdays in a period.', category: 'Everyday', mark: '31', accent: 'violet' },
   'fuel-cost-calculator': { title: 'Fuel Cost Calculator', description: 'Estimate litres needed and total trip cost from distance, fuel consumption and pump price, then split it between travellers.', category: 'Everyday', mark: 'KM', accent: 'green' },
+  'unit-converter': { title: 'Unit Converter', description: 'Convert common length, weight, volume, temperature, area and speed units with an immediate result and conversion formula.', category: 'Convert', mark: 'UNIT', accent: 'blue' },
+  'qr-code-generator': { title: 'QR Code Generator', description: 'Create downloadable QR codes for links, Wi-Fi details or a practical property information card without storing the content.', category: 'Generate', mark: 'QR', accent: 'yellow' },
+  'decision-picker': { title: 'Decision Picker', description: 'Pick a random item from a list, generate a number inside a range or settle a simple yes-or-no decision.', category: 'Generate', mark: 'PICK', accent: 'violet' },
+  'password-generator': { title: 'Password Generator', description: 'Generate a strong random password locally with control over length, character sets and ambiguous characters.', category: 'Generate', mark: 'KEY', accent: 'mint' },
 } as const;
 
 type Slug = keyof typeof toolDetails;
