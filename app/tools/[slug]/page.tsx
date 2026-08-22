@@ -21,7 +21,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const tool = toolDetails[slug as Slug];
   if (!tool) return {};
-  return { title: `${tool.title} | EverydayDone`, description: tool.description };
+  return {
+    title: `${tool.title} | EverydayDone`,
+    description: tool.description,
+    openGraph: { title: `${tool.title} | EverydayDone`, description: tool.description, images: [] },
+    twitter: { title: `${tool.title} | EverydayDone`, description: tool.description, images: [] },
+  };
 }
 
 export default async function ToolPage({ params }: { params: Promise<{ slug: string }> }) {
