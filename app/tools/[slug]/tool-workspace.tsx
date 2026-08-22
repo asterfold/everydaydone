@@ -2,9 +2,10 @@
 
 /* Blob URL previews are local browser output, so Next Image optimization cannot process them. */
 /* eslint-disable @next/next/no-img-element */
+/* Vinext's current Link prefetch runtime is unstable; full document links are intentional. */
+/* eslint-disable @next/next/no-html-link-for-pages */
 
 import { useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
 
 type Tool = { title: string; description: string; category: string; mark: string; accent: string };
 type Slug = 'gst-calculator' | 'currency-converter' | 'pdf-tools' | 'image-compressor' | 'date-calculator' | 'fuel-cost-calculator';
@@ -145,5 +146,5 @@ function FuelCalculator() {
 }
 
 export default function ToolWorkspace({ slug, tool }: { slug: Slug; tool: Tool }) {
-  return <main className="tool-page"><header className="site-header tool-header"><Link className="brand" href="/" aria-label="EverydayDone home"><span className="brand-mark" aria-hidden="true">E</span><span>EverydayDone</span></Link><Link className="back-link" href="/"><span aria-hidden="true">←</span> All tools</Link></header><section className="tool-intro"><div><p className="eyebrow"><span /> {tool.category}</p><h1>{tool.title}</h1><p>{tool.description}</p></div><div className={`tool-mark ${tool.accent}`} aria-hidden="true">{tool.mark}</div></section><section className="workspace">{slug === 'gst-calculator' && <GSTCalculator />}{slug === 'currency-converter' && <CurrencyConverter />}{slug === 'pdf-tools' && <PDFTools />}{slug === 'image-compressor' && <ImageCompressor />}{slug === 'date-calculator' && <DateCalculator />}{slug === 'fuel-cost-calculator' && <FuelCalculator />}</section><footer className="tool-footer"><Link href="/">EverydayDone</Link><p>Clear answers. No account needed.</p></footer></main>;
+  return <main className="tool-page"><header className="site-header tool-header"><a className="brand" href="/" aria-label="EverydayDone home"><span className="brand-mark" aria-hidden="true">E</span><span>EverydayDone</span></a><a className="back-link" href="/"><span aria-hidden="true">←</span> All tools</a></header><section className="tool-intro"><div><p className="eyebrow"><span /> {tool.category}</p><h1>{tool.title}</h1><p>{tool.description}</p></div><div className={`tool-mark ${tool.accent}`} aria-hidden="true">{tool.mark}</div></section><section className="workspace">{slug === 'gst-calculator' && <GSTCalculator />}{slug === 'currency-converter' && <CurrencyConverter />}{slug === 'pdf-tools' && <PDFTools />}{slug === 'image-compressor' && <ImageCompressor />}{slug === 'date-calculator' && <DateCalculator />}{slug === 'fuel-cost-calculator' && <FuelCalculator />}</section><footer className="tool-footer"><a href="/">EverydayDone</a><p>Clear answers. No account needed.</p></footer></main>;
 }
