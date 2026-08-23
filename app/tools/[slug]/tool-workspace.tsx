@@ -15,6 +15,7 @@ import {
   Calculator,
   CalendarBlank,
   Check,
+  Clock,
   Copy,
   DownloadSimple,
   FilePdf,
@@ -32,11 +33,13 @@ import {
   Shuffle,
   Trash,
   UploadSimple,
+  Percent,
+  MoneyWavy,
 } from '@phosphor-icons/react';
 import Brand from '../../brand';
 
 type Tool = { title: string; description: string; category: string; mark: string; accent: string };
-type Slug = 'gst-calculator' | 'currency-converter' | 'pdf-tools' | 'image-compressor' | 'date-calculator' | 'fuel-cost-calculator' | 'unit-converter' | 'qr-code-generator' | 'decision-picker' | 'password-generator' | 'appliance-running-cost' | 'best-value-comparator' | 'itemised-bill-splitter' | 'recipe-scaler' | 'photo-form-resizer' | 'move-in-condition-report';
+type Slug = 'gst-calculator' | 'currency-converter' | 'pdf-tools' | 'image-compressor' | 'date-calculator' | 'fuel-cost-calculator' | 'unit-converter' | 'qr-code-generator' | 'decision-picker' | 'password-generator' | 'appliance-running-cost' | 'best-value-comparator' | 'itemised-bill-splitter' | 'recipe-scaler' | 'photo-form-resizer' | 'move-in-condition-report' | 'merge-pdf' | 'heic-converter' | 'invoice-generator' | 'discount-calculator' | 'salary-converter' | 'time-zone-planner';
 
 const toolIcons = {
   'gst-calculator': Calculator,
@@ -55,6 +58,12 @@ const toolIcons = {
   'recipe-scaler': CookingPot,
   'photo-form-resizer': IdentificationCard,
   'move-in-condition-report': HouseLine,
+  'merge-pdf': FilePdf,
+  'heic-converter': ImageSquare,
+  'invoice-generator': Receipt,
+  'discount-calculator': Percent,
+  'salary-converter': MoneyWavy,
+  'time-zone-planner': Clock,
 };
 
 const currencies = ['AUD', 'USD', 'CNY', 'EUR', 'GBP', 'JPY', 'NZD', 'CAD', 'SGD'];
@@ -83,6 +92,12 @@ const toolGuides: Record<Slug, ToolGuide> = {
   'recipe-scaler': { label: 'Kitchen quantity helper', facts: [['Ingredients', 'Flexible'], ['Fractions', 'Supported'], ['Storage', 'None']], bestFor: ['Cooking for more or fewer people', 'Scaling baking quantities', 'Converting awkward fractional amounts'], result: 'Multiplies every ingredient by the ratio between original and desired servings.', steps: ['Enter the original and desired servings.', 'Add ingredient quantities, units and names.', 'Use the scaled list while cooking or copy it elsewhere.'], note: 'Scaling changes ingredient quantities, not necessarily cooking time or pan size. Salt, spices, yeast and thickening agents may need practical adjustment.' },
   'photo-form-resizer': { label: 'Private application helper', facts: [['Uploads', 'None'], ['Output', 'JPG'], ['Sizing', 'Pixels · mm']], bestFor: ['Meeting an online form file-size limit', 'Preparing an application photo to exact dimensions', 'Making a printable photo at a chosen DPI'], result: 'Creates a cropped JPG at the requested dimensions and searches for a quality setting below the chosen KB limit.', steps: ['Choose a JPG, PNG or WebP image.', 'Enter pixel dimensions, or millimetres and DPI.', 'Create the photo, verify the displayed output details and download it.'], note: 'This is a format helper, not an official passport-compliance checker. Requirements vary by country and form. DPI is used to derive pixel dimensions; browser-generated JPG files may not retain a separate DPI metadata tag.' },
   'move-in-condition-report': { label: 'Private rental record', facts: [['Uploads', 'None'], ['Output', 'PDF'], ['Photos', 'Local only']], bestFor: ['Recording a property before moving in', 'Giving a landlord and tenant the same room notes', 'Keeping dated photos with a written checklist'], result: 'Creates a downloadable room-by-room PDF with property details, condition ratings, notes and selected photos.', steps: ['Enter the property and inspection details.', 'Review each room, add notes and an optional photo.', 'Export the PDF and have both parties review it.'], note: 'This tool organises observations only. It does not replace a legally required government form, professional inspection or advice about tenancy rights in your location.' },
+  'merge-pdf': { label: 'Private PDF helper', facts: [['Uploads', 'None'], ['Files', '2 or more'], ['Output', 'Merged PDF']], bestFor: ['Joining scans for an application', 'Combining signed document sections', 'Putting receipts or statements into one file'], result: 'Downloads one new PDF containing every page in the file order shown.', steps: ['Choose two or more PDF files.', 'Check the order shown in the list.', 'Merge the files and download the result.'], note: 'Everything is processed on this device. Password-protected, damaged or extremely large PDFs may not open in the browser.' },
+  'heic-converter': { label: 'Private iPhone photo helper', facts: [['Uploads', 'None'], ['Input', 'HEIC · HEIF'], ['Output', 'JPG · PNG']], bestFor: ['Uploading an iPhone photo to a form', 'Opening HEIC files on Windows', 'Sending a more compatible image format'], result: 'Creates a downloadable JPG or PNG and shows the output preview and file size.', steps: ['Choose an HEIC or HEIF photo.', 'Select JPG or PNG and the desired JPG quality.', 'Convert, review the preview and download the new file.'], note: 'Conversion happens in this browser. Motion, depth and burst information stored inside an HEIC file are not preserved in the exported still image.' },
+  'invoice-generator': { label: 'Private billing helper', facts: [['Account', 'Not required'], ['Storage', 'None'], ['Output', 'PDF']], bestFor: ['Freelance or contract work', 'Sending a simple itemised bill', 'Creating an invoice without a subscription'], result: 'Creates a clean PDF invoice with sender, customer, dates, line items, tax, totals and payment notes.', steps: ['Add your invoice and customer details.', 'Enter the work or products being billed.', 'Review the total and download the PDF.'], note: 'Review numbering, tax rules, business identifiers and legal invoice requirements for your own country before sending it.' },
+  'discount-calculator': { label: 'Shopping maths', facts: [['Discounts', 'Up to 2'], ['Tax', 'Optional'], ['Calculation', 'Instant']], bestFor: ['Checking a sale price', 'Combining two consecutive discounts', 'Finding the final checkout total after tax'], result: 'Shows the discounted subtotal, total savings, effective discount rate and final price after tax.', steps: ['Enter the original price.', 'Add one or two percentage discounts.', 'Optionally enter sales tax or VAT to see the final total.'], note: 'Two discounts are applied one after the other, not added together. For example, 20% then 10% produces a 28% effective discount.' },
+  'salary-converter': { label: 'Work pay comparison', facts: [['Pay bases', 'Annual · Hourly'], ['Schedule', 'Custom'], ['Tax', 'Not included']], bestFor: ['Comparing job offers', 'Turning an hourly wage into yearly pay', 'Checking effective pay when weekly hours change'], result: 'Shows equivalent annual, monthly, weekly, daily and hourly gross pay based on the schedule entered.', steps: ['Choose annual salary or hourly wage.', 'Enter the pay amount and working schedule.', 'Compare every equivalent pay period.'], note: 'Figures are gross estimates before tax, superannuation, retirement contributions, unpaid leave, bonuses or overtime penalty rates.' },
+  'time-zone-planner': { label: 'World time helper', facts: [['Cities', '30+'], ['DST', 'Date-aware'], ['Calculation', 'On device']], bestFor: ['Scheduling an overseas call', 'Checking arrival or event time', 'Avoiding daylight-saving mistakes'], result: 'Shows the same moment in two cities, including the local date, weekday and UTC offset for each.', steps: ['Choose the city where the time is known.', 'Enter the local date and time.', 'Choose the destination city and compare both clocks.'], note: 'Daylight-saving transitions can create local times that occur twice or do not occur. Confirm high-stakes travel and broadcast times with the organiser.' },
 };
 
 const relatedTools: Record<Slug, { title: string; href: string }[]> = {
@@ -102,6 +117,12 @@ const relatedTools: Record<Slug, { title: string; href: string }[]> = {
   'recipe-scaler': [{ title: 'Unit Converter', href: '/tools/unit-converter' }, { title: 'Best Value Comparator', href: '/tools/best-value-comparator' }],
   'photo-form-resizer': [{ title: 'Image Compressor', href: '/tools/image-compressor' }, { title: 'PDF Tools', href: '/tools/pdf-tools' }],
   'move-in-condition-report': [{ title: 'QR Code Generator', href: '/tools/qr-code-generator' }, { title: 'PDF Tools', href: '/tools/pdf-tools' }],
+  'merge-pdf': [{ title: 'PDF Tools', href: '/tools/pdf-tools' }, { title: 'HEIC Converter', href: '/tools/heic-converter' }],
+  'heic-converter': [{ title: 'Image Compressor', href: '/tools/image-compressor' }, { title: 'Merge PDF', href: '/tools/merge-pdf' }],
+  'invoice-generator': [{ title: 'GST Calculator', href: '/tools/gst-calculator' }, { title: 'Discount Calculator', href: '/tools/discount-calculator' }],
+  'discount-calculator': [{ title: 'Best Value Comparator', href: '/tools/best-value-comparator' }, { title: 'Salary Converter', href: '/tools/salary-converter' }],
+  'salary-converter': [{ title: 'Discount Calculator', href: '/tools/discount-calculator' }, { title: 'Currency Converter', href: '/tools/currency-converter' }],
+  'time-zone-planner': [{ title: 'Date Calculator', href: '/tools/date-calculator' }, { title: 'Currency Converter', href: '/tools/currency-converter' }],
 };
 
 function Result({ label, value, large = false }: { label: string; value: string; large?: boolean }) {
@@ -180,6 +201,67 @@ function PDFTools() {
     try { setStatus('Preparing your PDF…'); const { PDFDocument } = await import('pdf-lib'); const input = await PDFDocument.load(await source.arrayBuffer()); const pageOrder = parsePageOrder(order, input.getPageCount()); const output = await PDFDocument.create(); const pages = await output.copyPages(input, pageOrder); pages.forEach((page) => output.addPage(page)); download(await output.save(), 'everydaydone-pages.pdf', 'application/pdf'); setStatus('Done — your new PDF has downloaded.'); } catch (reason) { setStatus(reason instanceof Error ? reason.message : 'We could not process that PDF.'); }
   };
   return <div className="file-tool"><fieldset className="segmented file-tabs"><legend className="sr-only">PDF action</legend><button className={mode === 'merge' ? 'active' : ''} onClick={() => { setMode('merge'); setStatus(''); }} type="button">Merge PDFs</button><button className={mode === 'arrange' ? 'active' : ''} onClick={() => { setMode('arrange'); setStatus(''); }} type="button">Extract or arrange</button></fieldset>{mode === 'merge' ? <div className="drop-panel"><span className="upload-mark">PDF + PDF</span><h2>Combine PDF files</h2><p>Select two or more files. They will be combined in the order shown.</p><label className="file-button">Choose PDF files<input accept="application/pdf" multiple onChange={(e) => setFiles(Array.from(e.target.files || []))} type="file" /></label>{files.length > 0 && <ol className="file-list">{files.map((file) => <li key={`${file.name}-${file.size}`}><span>{file.name}</span><small>{(file.size / 1024 / 1024).toFixed(2)} MB</small></li>)}</ol>}<button className="primary-button" disabled={files.length < 2} onClick={merge} type="button">Merge and download</button></div> : <div className="drop-panel"><span className="upload-mark">1—3</span><h2>Keep or rearrange pages</h2><p>Enter pages as a list or range. You can change their order too.</p><label className="file-button">Choose one PDF<input accept="application/pdf" onChange={(e) => setSource(e.target.files?.[0] || null)} type="file" /></label>{source && <p className="chosen-file">Selected: <strong>{source.name}</strong></p>}<label className="order-field">Pages and order<input onChange={(e) => setOrder(e.target.value)} placeholder="e.g. 1-3, 6, 5" value={order} /><small>Leave blank to keep every page.</small></label><button className="primary-button" disabled={!source} onClick={arrange} type="button">Create and download</button></div>}<p className="privacy-line">Your PDFs are processed on this device and are never uploaded.</p>{status && <p className="tool-status" role="status">{status}</p>}</div>;
+}
+
+function MergePDF() {
+  const [files, setFiles] = useState<File[]>([]);
+  const [status, setStatus] = useState('');
+  const move = (index: number, direction: -1 | 1) => setFiles((current) => {
+    const next = [...current];
+    const target = index + direction;
+    if (target < 0 || target >= next.length) return current;
+    [next[index], next[target]] = [next[target], next[index]];
+    return next;
+  });
+  const merge = async () => {
+    if (files.length < 2) return;
+    try {
+      setStatus('Combining your PDFs…');
+      const { PDFDocument } = await import('pdf-lib');
+      const output = await PDFDocument.create();
+      for (const file of files) {
+        const source = await PDFDocument.load(await file.arrayBuffer());
+        const pages = await output.copyPages(source, source.getPageIndices());
+        pages.forEach((page) => output.addPage(page));
+      }
+      download(await output.save(), 'everydaydone-merged.pdf', 'application/pdf');
+      setStatus(`Done — combined ${files.length} files into one PDF.`);
+    } catch {
+      setStatus('We could not read one of those PDFs. Check that it is not damaged or password protected.');
+    }
+  };
+  return <div className="file-tool"><div className="drop-panel"><span className="upload-mark">PDF+</span><h2>Build one PDF</h2><p>Choose the files, then use the arrows to put them in the exact order you want.</p><label className="file-button"><UploadSimple size={18} /> Choose PDF files<input accept="application/pdf" multiple onChange={(event) => { setFiles(Array.from(event.target.files || [])); setStatus(''); }} type="file" /></label>{files.length > 0 && <ol className="file-list merge-file-list">{files.map((file, index) => <li key={`${file.name}-${file.size}-${index}`}><span><b>{index + 1}</b>{file.name}<small>{(file.size / 1024 / 1024).toFixed(2)} MB</small></span><span className="file-order-actions"><button aria-label={`Move ${file.name} up`} disabled={index === 0} onClick={() => move(index, -1)} type="button">↑</button><button aria-label={`Move ${file.name} down`} disabled={index === files.length - 1} onClick={() => move(index, 1)} type="button">↓</button></span></li>)}</ol>}<button className="primary-button" disabled={files.length < 2} onClick={merge} type="button"><DownloadSimple size={18} /> Merge and download</button></div><p className="privacy-line">No upload: the new PDF is assembled in this browser.</p>{status && <p className="tool-status" role="status">{status}</p>}</div>;
+}
+
+function HEICConverter() {
+  const [file, setFile] = useState<File | null>(null);
+  const [format, setFormat] = useState<'image/jpeg' | 'image/png'>('image/jpeg');
+  const [quality, setQuality] = useState(88);
+  const [result, setResult] = useState<{ url: string; blob: Blob } | null>(null);
+  const [status, setStatus] = useState('');
+  useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
+  const convert = async () => {
+    if (!file) return;
+    try {
+      setStatus('Decoding your photo on this device…');
+      const { heicTo } = await import('heic-to/next');
+      const output = await heicTo({ blob: file, type: format, quality: quality / 100 });
+      if (!(output instanceof Blob)) throw new Error('Unexpected image output');
+      if (result) URL.revokeObjectURL(result.url);
+      setResult({ blob: output, url: URL.createObjectURL(output) });
+      setStatus('Ready — review the preview and download the converted photo.');
+    } catch {
+      setStatus('We could not convert that file. Check that it is a valid HEIC or HEIF photo.');
+    }
+  };
+  const save = () => {
+    if (!result || !file) return;
+    const link = document.createElement('a');
+    link.href = result.url;
+    link.download = `${file.name.replace(/\.(heic|heif)$/i, '') || 'photo'}.${format === 'image/png' ? 'png' : 'jpg'}`;
+    link.click();
+  };
+  return <div className="image-layout"><div className="input-panel"><label className="file-button image-picker"><UploadSimple size={18} /><span>{file ? 'Choose another photo' : 'Choose HEIC photo'}</span><input accept=".heic,.heif,image/heic,image/heif" onChange={(event) => { setFile(event.target.files?.[0] || null); setResult(null); setStatus(''); }} type="file" /></label>{file && <div className="selected-file-summary"><strong>{file.name}</strong><span>{(file.size / 1024 / 1024).toFixed(2)} MB · original HEIC/HEIF</span></div>}<div className="two-fields"><label>Output format<select onChange={(event) => setFormat(event.target.value as 'image/jpeg' | 'image/png')} value={format}><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></label><label className={format === 'image/png' ? 'muted-control' : ''}>JPG quality <span>{quality}%</span><input className="range" disabled={format === 'image/png'} max="100" min="40" onChange={(event) => setQuality(Number(event.target.value))} type="range" value={quality} /></label></div><button className="primary-button" disabled={!file} onClick={convert} type="button">Convert photo</button></div><div className="result-panel image-result"><p className="panel-label">Converted photo</p>{result ? <><img alt="Converted HEIC preview" src={result.url} /><Result label="New format" value={format === 'image/png' ? 'PNG' : 'JPG'} /><Result label="New file size" value={`${(result.blob.size / 1024 / 1024).toFixed(2)} MB`} /><button className="primary-button download-button" onClick={save} type="button"><DownloadSimple size={18} /> Download image</button></> : <p className="empty-result">Your converted JPG or PNG will appear here.</p>}</div><p className="privacy-line">The original photo never leaves this device.</p>{status && <p className="tool-status" role="status">{status}</p>}</div>;
 }
 
 function ImageCompressor() {
@@ -458,6 +540,73 @@ function PhotoFormResizer() {
 }
 
 type RoomCondition = { id: number; name: string; condition: 'Good' | 'Fair' | 'Needs attention'; notes: string; file?: File; preview?: string };
+function DiscountCalculator() {
+  const [price, setPrice] = useState('100'); const [first, setFirst] = useState('20'); const [second, setSecond] = useState(''); const [tax, setTax] = useState('0'); const [currency, setCurrency] = useState('AUD');
+  const original = Math.max(0, Number(price) || 0); const firstRate = Math.min(100, Math.max(0, Number(first) || 0)) / 100; const secondRate = Math.min(100, Math.max(0, Number(second) || 0)) / 100;
+  const discounted = original * (1 - firstRate) * (1 - secondRate); const savings = original - discounted; const total = discounted * (1 + Math.max(0, Number(tax) || 0) / 100); const effective = original ? savings / original * 100 : 0;
+  return <div className="calculator-layout"><div className="input-panel"><div className="two-fields"><label>Original price<input min="0" onChange={(e) => setPrice(e.target.value)} type="number" value={price} /></label><label>Currency<select onChange={(e) => setCurrency(e.target.value)} value={currency}>{['AUD', 'USD', 'EUR', 'GBP', 'CAD', 'NZD'].map((item) => <option key={item}>{item}</option>)}</select></label><label>First discount (%)<input max="100" min="0" onChange={(e) => setFirst(e.target.value)} type="number" value={first} /></label><label>Second discount (%)<input max="100" min="0" onChange={(e) => setSecond(e.target.value)} placeholder="Optional" type="number" value={second} /></label><label>Sales tax / VAT (%)<input min="0" onChange={(e) => setTax(e.target.value)} type="number" value={tax} /></label></div><div className="quick-values">{['10', '20', '25', '30', '50'].map((value) => <button key={value} onClick={() => setFirst(value)} type="button">{value}% off</button>)}</div><p className="field-note">A second discount is applied to the already-discounted price.</p></div><div className="result-panel"><p className="panel-label">Sale breakdown</p><Result label="Price after discounts" value={money(discounted, currency)} /><Result label="You save" value={money(savings, currency)} /><Result label="Effective discount" value={`${effective.toFixed(1)}%`} /><Result label="Final price after tax" value={money(total, currency)} large /><p className="result-note">Tax adds {money(total - discounted, currency)} after the discounts.</p></div></div>;
+}
+
+function SalaryConverter() {
+  const [basis, setBasis] = useState<'annual' | 'hourly'>('annual'); const [amount, setAmount] = useState('80000'); const [hours, setHours] = useState('38'); const [weeks, setWeeks] = useState('52'); const [days, setDays] = useState('5'); const [currency, setCurrency] = useState('AUD');
+  const workHours = Math.max(1, Number(hours) || 1); const workWeeks = Math.max(1, Number(weeks) || 1); const workDays = Math.max(1, Number(days) || 1); const input = Math.max(0, Number(amount) || 0); const annual = basis === 'annual' ? input : input * workHours * workWeeks; const hourly = annual / workHours / workWeeks;
+  return <div className="calculator-layout"><div className="input-panel"><fieldset className="segmented"><legend className="sr-only">Pay basis</legend><button className={basis === 'annual' ? 'active' : ''} onClick={() => { setBasis('annual'); setAmount('80000'); }} type="button">Annual salary</button><button className={basis === 'hourly' ? 'active' : ''} onClick={() => { setBasis('hourly'); setAmount('35'); }} type="button">Hourly wage</button></fieldset><div className="two-fields"><label>{basis === 'annual' ? 'Annual salary' : 'Hourly wage'}<input min="0" onChange={(e) => setAmount(e.target.value)} type="number" value={amount} /></label><label>Currency<select onChange={(e) => setCurrency(e.target.value)} value={currency}>{['AUD', 'USD', 'EUR', 'GBP', 'CAD', 'NZD'].map((item) => <option key={item}>{item}</option>)}</select></label><label>Hours per week<input min="1" onChange={(e) => setHours(e.target.value)} type="number" value={hours} /></label><label>Paid weeks per year<input max="52" min="1" onChange={(e) => setWeeks(e.target.value)} type="number" value={weeks} /></label><label>Work days per week<input max="7" min="1" onChange={(e) => setDays(e.target.value)} type="number" value={days} /></label></div><p className="field-note">Use paid weeks: enter 48 if four weeks of leave are unpaid.</p></div><div className="result-panel"><p className="panel-label">Equivalent gross pay</p><Result label="Annual" value={money(annual, currency)} large /><Result label="Monthly" value={money(annual / 12, currency)} /><Result label="Weekly" value={money(annual / workWeeks, currency)} /><Result label="Per work day" value={money(annual / workWeeks / workDays, currency)} /><Result label="Per hour" value={money(hourly, currency)} /><p className="result-note">Based on {(workHours * workWeeks).toLocaleString()} paid work hours per year.</p></div></div>;
+}
+
+const worldTimeZones = [
+  ['Adelaide', 'Australia/Adelaide'], ['Brisbane', 'Australia/Brisbane'], ['Melbourne / Sydney', 'Australia/Sydney'], ['Perth', 'Australia/Perth'], ['Auckland', 'Pacific/Auckland'],
+  ['Beijing / Shanghai', 'Asia/Shanghai'], ['Hong Kong', 'Asia/Hong_Kong'], ['Singapore', 'Asia/Singapore'], ['Tokyo', 'Asia/Tokyo'], ['Seoul', 'Asia/Seoul'], ['Mumbai', 'Asia/Kolkata'], ['Bangkok', 'Asia/Bangkok'], ['Jakarta', 'Asia/Jakarta'], ['Manila', 'Asia/Manila'], ['Dubai', 'Asia/Dubai'],
+  ['London', 'Europe/London'], ['Paris / Berlin', 'Europe/Paris'], ['Athens', 'Europe/Athens'], ['Istanbul', 'Europe/Istanbul'], ['Moscow', 'Europe/Moscow'], ['Cairo', 'Africa/Cairo'], ['Nairobi', 'Africa/Nairobi'], ['Johannesburg', 'Africa/Johannesburg'],
+  ['New York', 'America/New_York'], ['Chicago', 'America/Chicago'], ['Denver', 'America/Denver'], ['Los Angeles', 'America/Los_Angeles'], ['Vancouver', 'America/Vancouver'], ['Toronto', 'America/Toronto'], ['Mexico City', 'America/Mexico_City'], ['São Paulo', 'America/Sao_Paulo'], ['Buenos Aires', 'America/Argentina/Buenos_Aires'], ['Honolulu', 'Pacific/Honolulu'],
+] as const;
+
+function zoneParts(date: Date, timeZone: string) {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(date);
+  return Object.fromEntries(parts.map((part) => [part.type, part.value]));
+}
+
+function wallTimeToUtc(value: string, timeZone: string) {
+  const match = value.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/); if (!match) return new Date(NaN);
+  const desired = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]), Number(match[4]), Number(match[5])); let guess = desired;
+  for (let i = 0; i < 3; i += 1) { const shown = zoneParts(new Date(guess), timeZone); const shownUtc = Date.UTC(Number(shown.year), Number(shown.month) - 1, Number(shown.day), Number(shown.hour), Number(shown.minute), Number(shown.second)); guess += desired - shownUtc; }
+  return new Date(guess);
+}
+
+function formatWorldTime(date: Date, timeZone: string) {
+  if (Number.isNaN(date.getTime())) return 'Choose a valid date and time';
+  return new Intl.DateTimeFormat('en-AU', { timeZone, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(date);
+}
+
+function TimeZonePlanner() {
+  const [from, setFrom] = useState('Australia/Adelaide'); const [to, setTo] = useState('Europe/London'); const [dateTime, setDateTime] = useState(`${today()}T09:00`);
+  const zones: readonly (readonly [string, string])[] = worldTimeZones; const instant = wallTimeToUtc(dateTime, from);
+  const fromLabel = zones.find(([, value]) => value === from)?.[0] || from; const toLabel = zones.find(([, value]) => value === to)?.[0] || to;
+  const swap = () => { const shown = zoneParts(instant, to); setDateTime(`${shown.year}-${shown.month}-${shown.day}T${shown.hour}:${shown.minute}`); setFrom(to); setTo(from); };
+  return <div className="calculator-layout"><div className="input-panel"><label>Time in<select onChange={(e) => setFrom(e.target.value)} value={from}>{zones.map(([label, zone]) => <option key={`${label}-${zone}`} value={zone}>{label}</option>)}</select></label><label>Local date and time<input onChange={(e) => setDateTime(e.target.value)} type="datetime-local" value={dateTime} /></label><button className="secondary-button timezone-swap" onClick={swap} type="button"><ArrowsLeftRight size={18} /> Swap the cities</button><label>Show the same moment in<select onChange={(e) => setTo(e.target.value)} value={to}>{zones.map(([label, zone]) => <option key={`${label}-${zone}`} value={zone}>{label}</option>)}</select></label></div><div className="result-panel timezone-result"><p className="panel-label">Same moment</p><div className="clock-result"><span>{fromLabel}</span><strong>{formatWorldTime(instant, from)}</strong></div><div className="clock-connector"><span />same moment<span /></div><div className="clock-result destination"><span>{toLabel}</span><strong>{formatWorldTime(instant, to)}</strong></div><p className="result-note">The selected date applies the correct daylight-saving rules automatically.</p></div></div>;
+}
+
+type InvoiceLine = { id: number; description: string; quantity: string; rate: string };
+
+function InvoiceGenerator() {
+  const [business, setBusiness] = useState('Your business name'); const [customer, setCustomer] = useState('Customer name'); const [invoiceNumber, setInvoiceNumber] = useState('INV-001'); const [issued, setIssued] = useState(today()); const [due, setDue] = useState(today()); const [currency, setCurrency] = useState('AUD'); const [tax, setTax] = useState('10'); const [notes, setNotes] = useState('Thank you. Please include the invoice number with your payment.'); const [status, setStatus] = useState('');
+  const [lines, setLines] = useState<InvoiceLine[]>([{ id: 1, description: 'Service or product', quantity: '1', rate: '250' }]);
+  const updateLine = (id: number, field: 'description' | 'quantity' | 'rate', value: string) => setLines((current) => current.map((line) => line.id === id ? { ...line, [field]: value } : line));
+  const subtotal = lines.reduce((sum, line) => sum + (Number(line.quantity) || 0) * (Number(line.rate) || 0), 0); const taxAmount = subtotal * Math.max(0, Number(tax) || 0) / 100; const total = subtotal + taxAmount;
+  const exportInvoice = async () => {
+    try {
+      setStatus('Creating your invoice PDF…'); const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib'); const pdf = await PDFDocument.create(); const regular = await pdf.embedFont(StandardFonts.Helvetica); const bold = await pdf.embedFont(StandardFonts.HelveticaBold); const page = pdf.addPage([595, 842]);
+      page.drawRectangle({ x: 0, y: 760, width: 595, height: 82, color: rgb(0.055, 0.106, 0.227) }); page.drawText('INVOICE', { x: 42, y: 792, size: 25, font: bold, color: rgb(1, 1, 1) }); page.drawText(safePdfText(invoiceNumber || 'Invoice'), { x: 430, y: 797, size: 11, font: bold, color: rgb(1, 1, 1) });
+      page.drawText(safePdfText(business || 'Business').slice(0, 55), { x: 42, y: 718, size: 16, font: bold }); page.drawText('BILL TO', { x: 320, y: 726, size: 8, font: bold, color: rgb(0.35, 0.38, 0.45) }); page.drawText(safePdfText(customer || 'Customer').slice(0, 40), { x: 320, y: 706, size: 12, font: bold }); page.drawText(`Issued: ${safePdfText(issued)}`, { x: 42, y: 684, size: 9, font: regular }); page.drawText(`Due: ${safePdfText(due)}`, { x: 180, y: 684, size: 9, font: regular });
+      let y = 634; page.drawRectangle({ x: 42, y: y - 8, width: 511, height: 28, color: rgb(0.91, 0.93, 0.98) }); [['DESCRIPTION', 51], ['QTY', 362], ['RATE', 420], ['AMOUNT', 493]].forEach(([label, x]) => page.drawText(String(label), { x: Number(x), y, size: 8, font: bold })); y -= 35;
+      for (const line of lines.slice(0, 12)) { const lineTotal = (Number(line.quantity) || 0) * (Number(line.rate) || 0); page.drawText(safePdfText(line.description || 'Item').slice(0, 52), { x: 51, y, size: 9, font: regular }); page.drawText(String(Number(line.quantity) || 0), { x: 362, y, size: 9, font: regular }); page.drawText(money(Number(line.rate) || 0, currency), { x: 410, y, size: 9, font: regular }); page.drawText(money(lineTotal, currency), { x: 488, y, size: 9, font: regular }); y -= 25; page.drawLine({ start: { x: 42, y: y + 10 }, end: { x: 553, y: y + 10 }, thickness: 0.4, color: rgb(0.83, 0.84, 0.87) }); }
+      y = Math.min(y - 18, 390); const totalRows: [string, number][] = [['Subtotal', subtotal], [`Tax (${Number(tax) || 0}%)`, taxAmount], ['TOTAL', total]]; totalRows.forEach(([label, value], index) => { page.drawText(label, { x: 390, y: y - index * 25, size: index === 2 ? 11 : 9, font: index === 2 ? bold : regular }); page.drawText(money(value, currency), { x: 487, y: y - index * 25, size: index === 2 ? 11 : 9, font: index === 2 ? bold : regular }); });
+      page.drawText('PAYMENT NOTES', { x: 42, y: 170, size: 8, font: bold, color: rgb(0.35, 0.38, 0.45) }); page.drawText(safePdfText(notes).slice(0, 100), { x: 42, y: 150, size: 9, font: regular }); page.drawText('Generated locally with EverydayDone', { x: 42, y: 42, size: 8, font: regular, color: rgb(0.45, 0.47, 0.52) });
+      download(await pdf.save(), `${invoiceNumber || 'invoice'}.pdf`, 'application/pdf'); setStatus('Done — your invoice PDF has downloaded.');
+    } catch { setStatus('We could not create the PDF. Check the details and try again.'); }
+  };
+  return <div className="report-tool invoice-tool"><div className="report-details"><div className="two-fields"><label>Your business or name<input onChange={(e) => setBusiness(e.target.value)} value={business} /></label><label>Customer<input onChange={(e) => setCustomer(e.target.value)} value={customer} /></label><label>Invoice number<input onChange={(e) => setInvoiceNumber(e.target.value)} value={invoiceNumber} /></label><label>Currency<select onChange={(e) => setCurrency(e.target.value)} value={currency}>{['AUD', 'USD', 'EUR', 'GBP', 'CAD', 'NZD'].map((item) => <option key={item}>{item}</option>)}</select></label><label>Issue date<input onChange={(e) => setIssued(e.target.value)} type="date" value={issued} /></label><label>Due date<input onChange={(e) => setDue(e.target.value)} type="date" value={due} /></label></div></div><div className="line-items-heading"><div><p className="panel-label">Invoice items</p><p>Add each service or product on a separate line.</p></div><button className="secondary-button" onClick={() => setLines((current) => [...current, { id: Date.now(), description: '', quantity: '1', rate: '0' }])} type="button">Add item</button></div><div className="invoice-lines">{lines.map((line) => <div className="invoice-line" key={line.id}><label>Description<input onChange={(e) => updateLine(line.id, 'description', e.target.value)} value={line.description} /></label><label>Quantity<input min="0" onChange={(e) => updateLine(line.id, 'quantity', e.target.value)} type="number" value={line.quantity} /></label><label>Rate<input min="0" onChange={(e) => updateLine(line.id, 'rate', e.target.value)} type="number" value={line.rate} /></label><strong>{money((Number(line.quantity) || 0) * (Number(line.rate) || 0), currency)}</strong><button aria-label={`Remove ${line.description || 'invoice item'}`} className="icon-button" disabled={lines.length === 1} onClick={() => setLines((current) => current.filter((item) => item.id !== line.id))} type="button"><Trash size={18} /></button></div>)}</div><div className="invoice-finish"><div><label>Tax (%)<input min="0" onChange={(e) => setTax(e.target.value)} type="number" value={tax} /></label><label>Payment notes<textarea onChange={(e) => setNotes(e.target.value)} rows={3} value={notes} /></label></div><div className="invoice-total"><Result label="Subtotal" value={money(subtotal, currency)} /><Result label="Tax" value={money(taxAmount, currency)} /><Result label="Invoice total" value={money(total, currency)} large /><button className="primary-button" onClick={exportInvoice} type="button"><DownloadSimple size={18} /> Download invoice PDF</button></div></div>{status && <p className="tool-status" role="status">{status}</p>}</div>;
+}
+
 function safePdfText(value: string) { return value.replace(/[–—]/g, '-').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[^\x20-\x7E]/g, '?'); }
 function MoveInConditionReport() {
   const [property, setProperty] = useState(''); const [date, setDate] = useState(today()); const [tenant, setTenant] = useState(''); const [owner, setOwner] = useState(''); const [status, setStatus] = useState('');
@@ -488,5 +637,5 @@ export default function ToolWorkspace({ slug, tool }: { slug: Slug; tool: Tool }
   const guide = toolGuides[slug];
   const ToolIcon = toolIcons[slug];
   const localOnly = slug !== 'currency-converter';
-  return <main className="tool-page tool-page-v2"><header className="tool-nav"><Brand dark /><a className="back-link" href="/"><ArrowLeft size={17} weight="bold" aria-hidden="true" /> Search tools</a><span className="nav-status"><i /> Ready to use</span></header><section className="tool-shell"><aside className="tool-identity"><div className={`tool-mark tool-icon-mark ${tool.accent}`} aria-hidden="true"><ToolIcon size={30} weight="regular" /></div><p className="tool-category">{guide.label}</p><h1>{tool.title}</h1><p className="tool-description">{tool.description}</p><section className="identity-section"><p className="identity-label">Best for</p><ul>{guide.bestFor.map((item) => <li key={item}>{item}</li>)}</ul></section><section className="identity-section"><p className="identity-label">What you get</p><p>{guide.result}</p></section><div className="identity-trust"><span><b>Free</b>No account</span><span><b>{slug === 'currency-converter' ? 'Verified' : 'Private'}</b>{slug === 'currency-converter' ? 'Named source' : 'Safe by design'}</span></div><dl>{guide.facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>{guide.source && <a className="source-link" href={guide.source.href} rel="noreferrer" target="_blank">View source: {guide.source.label}<ArrowSquareOut size={15} aria-hidden="true" /></a>}</aside><div className="tool-body"><div className="workspace-heading"><span>Workspace</span><p>{localOnly ? 'Your information stays in this browser.' : 'Change any value — results update as you go.'}</p></div><section className="workspace">{slug === 'gst-calculator' && <GSTCalculator />}{slug === 'currency-converter' && <CurrencyConverter />}{slug === 'pdf-tools' && <PDFTools />}{slug === 'image-compressor' && <ImageCompressor />}{slug === 'date-calculator' && <DateCalculator />}{slug === 'fuel-cost-calculator' && <FuelCalculator />}{slug === 'unit-converter' && <UnitConverter />}{slug === 'qr-code-generator' && <QRCodeGenerator />}{slug === 'decision-picker' && <DecisionPicker />}{slug === 'password-generator' && <PasswordGenerator />}{slug === 'appliance-running-cost' && <ApplianceRunningCost />}{slug === 'best-value-comparator' && <BestValueComparator />}{slug === 'itemised-bill-splitter' && <ItemisedBillSplitter />}{slug === 'recipe-scaler' && <RecipeScaler />}{slug === 'photo-form-resizer' && <PhotoFormResizer />}{slug === 'move-in-condition-report' && <MoveInConditionReport />}</section><section className="tool-explainer"><div><p className="support-label">How to use it</p><ol>{guide.steps.map((step, index) => <li key={step}><span>0{index + 1}</span><p>{step}</p></li>)}</ol></div><aside><p className="support-label">Good to know</p><p>{guide.note}</p></aside></section><section className="related-tools"><p className="support-label">Try another tool</p><div>{relatedTools[slug].map((related) => <a href={related.href} key={related.href}>{related.title}<ArrowRight size={18} weight="bold" aria-hidden="true" /></a>)}</div></section></div></section><footer className="tool-footer"><Brand dark /><p>Clear answers. No account needed.</p></footer></main>;
+  return <main className="tool-page tool-page-v2"><header className="tool-nav"><Brand dark /><a className="back-link" href="/"><ArrowLeft size={17} weight="bold" aria-hidden="true" /> Search tools</a><span className="nav-status"><i /> Ready to use</span></header><section className="tool-shell"><aside className="tool-identity"><div className={`tool-mark tool-icon-mark ${tool.accent}`} aria-hidden="true"><ToolIcon size={30} weight="regular" /></div><p className="tool-category">{guide.label}</p><h1>{tool.title}</h1><p className="tool-description">{tool.description}</p><section className="identity-section"><p className="identity-label">Best for</p><ul>{guide.bestFor.map((item) => <li key={item}>{item}</li>)}</ul></section><section className="identity-section"><p className="identity-label">What you get</p><p>{guide.result}</p></section><div className="identity-trust"><span><b>Free</b>No account</span><span><b>{slug === 'currency-converter' ? 'Verified' : 'Private'}</b>{slug === 'currency-converter' ? 'Named source' : 'Safe by design'}</span></div><dl>{guide.facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>{guide.source && <a className="source-link" href={guide.source.href} rel="noreferrer" target="_blank">View source: {guide.source.label}<ArrowSquareOut size={15} aria-hidden="true" /></a>}</aside><div className="tool-body"><div className="workspace-heading"><span>Workspace</span><p>{localOnly ? 'Your information stays in this browser.' : 'Change any value — results update as you go.'}</p></div><section className="workspace">{slug === 'gst-calculator' && <GSTCalculator />}{slug === 'currency-converter' && <CurrencyConverter />}{slug === 'pdf-tools' && <PDFTools />}{slug === 'image-compressor' && <ImageCompressor />}{slug === 'date-calculator' && <DateCalculator />}{slug === 'fuel-cost-calculator' && <FuelCalculator />}{slug === 'unit-converter' && <UnitConverter />}{slug === 'qr-code-generator' && <QRCodeGenerator />}{slug === 'decision-picker' && <DecisionPicker />}{slug === 'password-generator' && <PasswordGenerator />}{slug === 'appliance-running-cost' && <ApplianceRunningCost />}{slug === 'best-value-comparator' && <BestValueComparator />}{slug === 'itemised-bill-splitter' && <ItemisedBillSplitter />}{slug === 'recipe-scaler' && <RecipeScaler />}{slug === 'photo-form-resizer' && <PhotoFormResizer />}{slug === 'move-in-condition-report' && <MoveInConditionReport />}{slug === 'merge-pdf' && <MergePDF />}{slug === 'heic-converter' && <HEICConverter />}{slug === 'invoice-generator' && <InvoiceGenerator />}{slug === 'discount-calculator' && <DiscountCalculator />}{slug === 'salary-converter' && <SalaryConverter />}{slug === 'time-zone-planner' && <TimeZonePlanner />}</section><section className="tool-explainer"><div><p className="support-label">How to use it</p><ol>{guide.steps.map((step, index) => <li key={step}><span>0{index + 1}</span><p>{step}</p></li>)}</ol></div><aside><p className="support-label">Good to know</p><p>{guide.note}</p></aside></section><section className="related-tools"><p className="support-label">Try another tool</p><div>{relatedTools[slug].map((related) => <a href={related.href} key={related.href}>{related.title}<ArrowRight size={18} weight="bold" aria-hidden="true" /></a>)}</div></section></div></section><footer className="tool-footer"><Brand dark /><p>Clear answers. No account needed.</p></footer></main>;
 }

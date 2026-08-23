@@ -6,6 +6,7 @@ import {
   Calculator,
   CalendarBlank,
   CheckCircle,
+  Clock,
   FilePdf,
   FolderOpen,
   GasPump,
@@ -23,6 +24,8 @@ import {
   ShoppingCart,
   Shuffle,
   HouseLine,
+  Percent,
+  MoneyWavy,
 } from '@phosphor-icons/react';
 import Brand from './brand';
 
@@ -43,6 +46,12 @@ const toolIcons = {
   recipe: CookingPot,
   photo: IdentificationCard,
   condition: HouseLine,
+  pdfMerge: FilePdf,
+  heic: ImageSquare,
+  invoice: Receipt,
+  discount: Percent,
+  salary: MoneyWavy,
+  timezone: Clock,
 };
 
 const tools = [
@@ -53,13 +62,19 @@ const tools = [
   { title: 'Best Value Comparator', description: 'Compare pack sizes, prices and units to find the better buy.', category: 'Calculate', icon: 'value', href: '/tools/best-value-comparator', keywords: 'grocery supermarket unit price kg litre grams deal value' },
   { title: 'Itemised Bill Splitter', description: 'Assign each item, then divide tax, tips and shared costs fairly.', category: 'Calculate', icon: 'bill', href: '/tools/itemised-bill-splitter', keywords: 'restaurant receipt friends tax tip shared dinner split' },
   { title: 'Recipe Scaler', description: 'Scale ingredient quantities for a different number of servings.', category: 'Calculate', icon: 'recipe', href: '/tools/recipe-scaler', keywords: 'cooking baking servings portions ingredients fractions' },
+  { title: 'Discount Calculator', description: 'Calculate sale savings, stacked discounts and the final price after tax.', category: 'Calculate', icon: 'discount', href: '/tools/discount-calculator', keywords: 'sale percentage percent shopping saving tax final price' },
+  { title: 'Salary Converter', description: 'Compare annual, monthly, weekly, daily and hourly pay using your real work hours.', category: 'Calculate', icon: 'salary', href: '/tools/salary-converter', keywords: 'wage pay job offer hourly annual overtime income' },
   { title: 'Currency Converter', description: 'Convert AUD and major currencies using daily ECB reference rates.', category: 'Convert', icon: 'currency', href: '/tools/currency-converter', keywords: 'exchange fx usd cny eur gbp jpy nzd cad sgd' },
   { title: 'Unit Converter', description: 'Convert length, weight, volume, temperature, area and speed.', category: 'Convert', icon: 'unit', href: '/tools/unit-converter', keywords: 'measurement metric imperial kg lb cm feet celsius fahrenheit' },
+  { title: 'Time Zone Planner', description: 'Find a practical meeting time across cities without daylight-saving guesswork.', category: 'Convert', icon: 'timezone', href: '/tools/time-zone-planner', keywords: 'timezone world clock meeting travel city dst time difference' },
   { title: 'QR Code Generator', description: 'Create QR codes for links, Wi-Fi and useful property information.', category: 'Generate', icon: 'qr', href: '/tools/qr-code-generator', keywords: 'landlord rental property wifi contact qr welcome sheet' },
   { title: 'Decision Picker', description: 'Pick from a list, generate a number or settle a simple yes or no.', category: 'Generate', icon: 'decision', href: '/tools/decision-picker', keywords: 'random choice names wheel dice yes no select' },
   { title: 'Password Generator', description: 'Create a strong random password locally in this browser.', category: 'Generate', icon: 'password', href: '/tools/password-generator', keywords: 'secure random key symbols privacy' },
+  { title: 'Invoice Generator', description: 'Create a clean itemised invoice PDF locally with tax, dates and payment notes.', category: 'Generate', icon: 'invoice', href: '/tools/invoice-generator', keywords: 'freelance small business bill pdf client payment tax quote' },
   { title: 'PDF Tools', description: 'Merge PDFs or extract and rearrange only the pages you need.', category: 'Files', icon: 'pdf', href: '/tools/pdf-tools', keywords: 'merge split extract pages arrange document' },
+  { title: 'Merge PDF', description: 'Combine several PDF files in your chosen order without uploading them.', category: 'Files', icon: 'pdfMerge', href: '/tools/merge-pdf', keywords: 'join combine pdf documents scans private offline' },
   { title: 'Image Compressor', description: 'Resize an image, reduce its file size and convert its format.', category: 'Files', icon: 'image', href: '/tools/image-compressor', keywords: 'photo resize compress jpg png webp quality' },
+  { title: 'HEIC Converter', description: 'Turn iPhone HEIC or HEIF photos into compatible JPG or PNG files locally.', category: 'Files', icon: 'heic', href: '/tools/heic-converter', keywords: 'iphone photo heif jpg jpeg png convert upload form' },
   { title: 'Photo & Form Resizer', description: 'Prepare a JPG to exact dimensions and a maximum file size.', category: 'Files', icon: 'photo', href: '/tools/photo-form-resizer', keywords: 'passport application photo dpi kb dimensions government form jpg' },
   { title: 'Move-In Condition Report', description: 'Record room conditions and export a clear move-in PDF.', category: 'Files', icon: 'condition', href: '/tools/move-in-condition-report', keywords: 'rental tenant landlord inspection photos condition entry report' },
 ] as const;
@@ -113,7 +128,7 @@ export default function Home() {
 
       <div className="shelf-shell">
         <section className="shelf-intro" aria-labelledby="home-heading">
-          <div><h1 id="home-heading">Get things done.<br />Faster.</h1><p>Search or browse 16 practical tools. Everything works in your browser.</p></div>
+          <div><h1 id="home-heading">Get things done.<br />Faster.</h1><p>Search or browse 22 practical tools. Everything works in your browser.</p></div>
           <form className="shelf-search" onSubmit={(event) => { event.preventDefault(); searchRef.current?.focus(); }} role="search">
             <MagnifyingGlass size={34} aria-hidden="true" />
             <input ref={searchRef} onChange={(event) => setQuery(event.target.value)} placeholder="Search tools or type a command…" type="search" value={query} />

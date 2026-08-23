@@ -19,6 +19,12 @@ const toolDetails = {
   'recipe-scaler': { title: 'Recipe Scaler', description: 'Change a recipe from its original serving size to the number you need, including common whole and fractional quantities.', category: 'Calculate', mark: 'x', accent: 'coral' },
   'photo-form-resizer': { title: 'Photo & Form Resizer', description: 'Crop and prepare a JPG to exact pixel or millimetre dimensions and a maximum file size, entirely inside this browser.', category: 'Files', mark: 'ID', accent: 'blue' },
   'move-in-condition-report': { title: 'Move-In Condition Report', description: 'Create a room-by-room rental condition record with notes and local photos, then export it as a PDF for both parties to review.', category: 'Files', mark: 'HOME', accent: 'mint' },
+  'merge-pdf': { title: 'Merge PDF', description: 'Combine several PDF documents into one downloadable file in the exact order you choose, entirely inside this browser.', category: 'Files', mark: 'PDF+', accent: 'coral' },
+  'heic-converter': { title: 'HEIC Converter', description: 'Convert iPhone HEIC or HEIF photos into widely compatible JPG or PNG files without uploading the originals.', category: 'Files', mark: 'HEIC', accent: 'mint' },
+  'invoice-generator': { title: 'Invoice Generator', description: 'Create a polished itemised invoice with tax, dates, customer details and payment notes, then download it as a PDF.', category: 'Generate', mark: 'INV', accent: 'violet' },
+  'discount-calculator': { title: 'Discount Calculator', description: 'Calculate one or two sale discounts, total savings and the final price after optional tax.', category: 'Calculate', mark: '%', accent: 'yellow' },
+  'salary-converter': { title: 'Salary Converter', description: 'Convert annual or hourly pay into monthly, weekly, daily and effective hourly amounts using your actual schedule.', category: 'Calculate', mark: '$/H', accent: 'green' },
+  'time-zone-planner': { title: 'Time Zone Planner', description: 'Compare a date and time across major world cities, including daylight-saving changes on the selected day.', category: 'Convert', mark: 'TZ', accent: 'blue' },
 } as const;
 
 type Slug = keyof typeof toolDetails;
