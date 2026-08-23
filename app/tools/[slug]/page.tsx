@@ -13,6 +13,12 @@ const toolDetails = {
   'qr-code-generator': { title: 'QR Code Generator', description: 'Create downloadable QR codes for links, Wi-Fi details or a practical property information card without storing the content.', category: 'Generate', mark: 'QR', accent: 'yellow' },
   'decision-picker': { title: 'Decision Picker', description: 'Pick a random item from a list, generate a number inside a range or settle a simple yes-or-no decision.', category: 'Generate', mark: 'PICK', accent: 'violet' },
   'password-generator': { title: 'Password Generator', description: 'Generate a strong random password locally with control over length, character sets and ambiguous characters.', category: 'Generate', mark: 'KEY', accent: 'mint' },
+  'appliance-running-cost': { title: 'Appliance Running Cost', description: 'Turn an appliance wattage, daily use and electricity tariff into clear hourly, weekly, monthly and yearly cost estimates.', category: 'Calculate', mark: 'W', accent: 'yellow' },
+  'best-value-comparator': { title: 'Best Value Comparator', description: 'Compare differently sized grocery packs and prices using one consistent unit, then see the cheapest option and percentage saved.', category: 'Calculate', mark: '$/U', accent: 'green' },
+  'itemised-bill-splitter': { title: 'Itemised Bill Splitter', description: 'Assign receipt items to the people who shared them, then distribute tax and tip proportionally for a fair total.', category: 'Calculate', mark: 'BILL', accent: 'violet' },
+  'recipe-scaler': { title: 'Recipe Scaler', description: 'Change a recipe from its original serving size to the number you need, including common whole and fractional quantities.', category: 'Calculate', mark: 'x', accent: 'coral' },
+  'photo-form-resizer': { title: 'Photo & Form Resizer', description: 'Crop and prepare a JPG to exact pixel or millimetre dimensions and a maximum file size, entirely inside this browser.', category: 'Files', mark: 'ID', accent: 'blue' },
+  'move-in-condition-report': { title: 'Move-In Condition Report', description: 'Create a room-by-room rental condition record with notes and local photos, then export it as a PDF for both parties to review.', category: 'Files', mark: 'HOME', accent: 'mint' },
 } as const;
 
 type Slug = keyof typeof toolDetails;

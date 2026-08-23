@@ -10,13 +10,19 @@ import {
   FolderOpen,
   GasPump,
   ImageSquare,
+  IdentificationCard,
   Key,
+  Lightning,
   MagicWand,
   MagnifyingGlass,
+  CookingPot,
   QrCode,
+  Receipt,
   Ruler,
   ShieldCheck,
+  ShoppingCart,
   Shuffle,
+  HouseLine,
 } from '@phosphor-icons/react';
 import Brand from './brand';
 
@@ -31,12 +37,22 @@ const toolIcons = {
   qr: QrCode,
   decision: Shuffle,
   password: Key,
+  appliance: Lightning,
+  value: ShoppingCart,
+  bill: Receipt,
+  recipe: CookingPot,
+  photo: IdentificationCard,
+  condition: HouseLine,
 };
 
 const tools = [
   { title: 'GST Calculator', description: 'Add GST to a price or work backwards from a GST-inclusive total.', category: 'Calculate', icon: 'gst', href: '/tools/gst-calculator', keywords: 'tax australia invoice price percent' },
   { title: 'Date Calculator', description: 'Find the gap between dates, your exact age or weekdays in a period.', category: 'Calculate', icon: 'date', href: '/tools/date-calculator', keywords: 'age birthday weekdays workdays calendar difference' },
   { title: 'Fuel Cost Calculator', description: 'Estimate fuel needed, total trip cost and each person’s share.', category: 'Calculate', icon: 'fuel', href: '/tools/fuel-cost-calculator', keywords: 'petrol trip car distance litres split' },
+  { title: 'Appliance Running Cost', description: 'See what an appliance costs by the hour, week, month and year.', category: 'Calculate', icon: 'appliance', href: '/tools/appliance-running-cost', keywords: 'electricity power watts kwh tariff heater energy bill' },
+  { title: 'Best Value Comparator', description: 'Compare pack sizes, prices and units to find the better buy.', category: 'Calculate', icon: 'value', href: '/tools/best-value-comparator', keywords: 'grocery supermarket unit price kg litre grams deal value' },
+  { title: 'Itemised Bill Splitter', description: 'Assign each item, then divide tax, tips and shared costs fairly.', category: 'Calculate', icon: 'bill', href: '/tools/itemised-bill-splitter', keywords: 'restaurant receipt friends tax tip shared dinner split' },
+  { title: 'Recipe Scaler', description: 'Scale ingredient quantities for a different number of servings.', category: 'Calculate', icon: 'recipe', href: '/tools/recipe-scaler', keywords: 'cooking baking servings portions ingredients fractions' },
   { title: 'Currency Converter', description: 'Convert AUD and major currencies using daily ECB reference rates.', category: 'Convert', icon: 'currency', href: '/tools/currency-converter', keywords: 'exchange fx usd cny eur gbp jpy nzd cad sgd' },
   { title: 'Unit Converter', description: 'Convert length, weight, volume, temperature, area and speed.', category: 'Convert', icon: 'unit', href: '/tools/unit-converter', keywords: 'measurement metric imperial kg lb cm feet celsius fahrenheit' },
   { title: 'QR Code Generator', description: 'Create QR codes for links, Wi-Fi and useful property information.', category: 'Generate', icon: 'qr', href: '/tools/qr-code-generator', keywords: 'landlord rental property wifi contact qr welcome sheet' },
@@ -44,6 +60,8 @@ const tools = [
   { title: 'Password Generator', description: 'Create a strong random password locally in this browser.', category: 'Generate', icon: 'password', href: '/tools/password-generator', keywords: 'secure random key symbols privacy' },
   { title: 'PDF Tools', description: 'Merge PDFs or extract and rearrange only the pages you need.', category: 'Files', icon: 'pdf', href: '/tools/pdf-tools', keywords: 'merge split extract pages arrange document' },
   { title: 'Image Compressor', description: 'Resize an image, reduce its file size and convert its format.', category: 'Files', icon: 'image', href: '/tools/image-compressor', keywords: 'photo resize compress jpg png webp quality' },
+  { title: 'Photo & Form Resizer', description: 'Prepare a JPG to exact dimensions and a maximum file size.', category: 'Files', icon: 'photo', href: '/tools/photo-form-resizer', keywords: 'passport application photo dpi kb dimensions government form jpg' },
+  { title: 'Move-In Condition Report', description: 'Record room conditions and export a clear move-in PDF.', category: 'Files', icon: 'condition', href: '/tools/move-in-condition-report', keywords: 'rental tenant landlord inspection photos condition entry report' },
 ] as const;
 
 type Category = 'All tools' | 'Calculate' | 'Convert' | 'Generate' | 'Files';
@@ -95,7 +113,7 @@ export default function Home() {
 
       <div className="shelf-shell">
         <section className="shelf-intro" aria-labelledby="home-heading">
-          <div><h1 id="home-heading">Get things done.<br />Faster.</h1><p>Search or browse 10 practical tools. Everything works in your browser.</p></div>
+          <div><h1 id="home-heading">Get things done.<br />Faster.</h1><p>Search or browse 16 practical tools. Everything works in your browser.</p></div>
           <form className="shelf-search" onSubmit={(event) => { event.preventDefault(); searchRef.current?.focus(); }} role="search">
             <MagnifyingGlass size={34} aria-hidden="true" />
             <input ref={searchRef} onChange={(event) => setQuery(event.target.value)} placeholder="Search tools or type a command…" type="search" value={query} />
