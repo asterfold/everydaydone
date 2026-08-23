@@ -1,0 +1,47 @@
+name: Report a problem
+description: Tell us when a tool gives the wrong result, does not work, or is confusing.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve EverydayDone. Do not upload personal documents, credentials, or private information.
+  - type: input
+    id: tool
+    attributes:
+      label: Which tool has the problem?
+      placeholder: For example, Currency Converter
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: List the shortest steps that reproduce the problem, using made-up or non-sensitive data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: For example, Chrome 140 on Windows 11 or Safari on iPhone
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Screenshots are welcome only when they contain no personal or confidential information.
+

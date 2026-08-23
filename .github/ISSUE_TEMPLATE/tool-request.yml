@@ -1,0 +1,57 @@
+name: Request a tool
+description: Suggest a practical tool that would help you or other people.
+title: "[Tool request]: "
+labels:
+  - enhancement
+  - tool-request
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a tool. You do not need technical knowledge — describe the real task in your own words.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the everyday task and what makes it difficult or time-consuming now.
+      placeholder: I often need to...
+    validations:
+      required: true
+  - type: textarea
+    id: current-process
+    attributes:
+      label: How do you handle it today?
+      description: Tell us what website, spreadsheet, manual calculation, or workaround you currently use.
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: What information should the tool accept?
+      placeholder: For example, an amount, date, image, PDF, list, or measurement.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What result should it produce?
+      placeholder: For example, a calculation, comparison, converted file, checklist, or downloadable document.
+    validations:
+      required: true
+  - type: dropdown
+    id: privacy
+    attributes:
+      label: Does the information need to stay on the device?
+      options:
+        - Yes
+        - Preferably
+        - No
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Example or additional context
+      description: Add a made-up example, screenshot without personal information, or link if it helps explain the idea.
+
