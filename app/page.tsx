@@ -8,9 +8,11 @@ import {
   CheckCircle,
   Clock,
   FilePdf,
+  FileArrowDown,
   FolderOpen,
   GasPump,
   ImageSquare,
+  Images,
   IdentificationCard,
   Key,
   Lightning,
@@ -26,6 +28,9 @@ import {
   HouseLine,
   Percent,
   MoneyWavy,
+  Signature,
+  ShieldSlash,
+  Bank,
 } from '@phosphor-icons/react';
 import Brand from './brand';
 
@@ -52,6 +57,11 @@ const toolIcons = {
   discount: Percent,
   salary: MoneyWavy,
   timezone: Clock,
+  pdfCompress: FileArrowDown,
+  pdfSign: Signature,
+  imagesPdf: Images,
+  photoPrivacy: ShieldSlash,
+  loan: Bank,
 };
 
 const tools = [
@@ -77,6 +87,11 @@ const tools = [
   { title: 'HEIC Converter', description: 'Turn iPhone HEIC or HEIF photos into compatible JPG or PNG files locally.', category: 'Files', icon: 'heic', href: '/tools/heic-converter', keywords: 'iphone photo heif jpg jpeg png convert upload form' },
   { title: 'Photo & Form Resizer', description: 'Prepare a JPG to exact dimensions and a maximum file size.', category: 'Files', icon: 'photo', href: '/tools/photo-form-resizer', keywords: 'passport application photo dpi kb dimensions government form jpg' },
   { title: 'Move-In Condition Report', description: 'Record room conditions and export a clear move-in PDF.', category: 'Files', icon: 'condition', href: '/tools/move-in-condition-report', keywords: 'rental tenant landlord inspection photos condition entry report' },
+  { title: 'PDF Compressor', description: 'Make a large PDF easier to upload or email without sending it anywhere.', category: 'Files', icon: 'pdfCompress', href: '/tools/pdf-compressor', keywords: 'reduce pdf file size compress upload email private flatten' },
+  { title: 'PDF Signer', description: 'Add a drawn or typed signature and date to a PDF locally.', category: 'Files', icon: 'pdfSign', href: '/tools/pdf-signer', keywords: 'sign fill signature document date adobe private' },
+  { title: 'Images & PDF', description: 'Turn photos into one PDF or export PDF pages as images.', category: 'Files', icon: 'imagesPdf', href: '/tools/images-pdf-converter', keywords: 'jpg png webp photo image to pdf pdf to image scans' },
+  { title: 'Photo Privacy Cleaner', description: 'Remove location, date and camera details before sharing a photo.', category: 'Files', icon: 'photoPrivacy', href: '/tools/photo-privacy-cleaner', keywords: 'remove exif metadata gps location camera photo privacy' },
+  { title: 'Loan Extra Payment Calculator', description: 'See how extra repayments could change interest and payoff time.', category: 'Calculate', icon: 'loan', href: '/tools/loan-extra-payment-calculator', keywords: 'mortgage car loan repayment overpayment interest amortization payoff' },
 ] as const;
 
 type Category = 'All tools' | 'Calculate' | 'Convert' | 'Generate' | 'Files';
@@ -128,7 +143,7 @@ export default function Home() {
 
       <div className="shelf-shell">
         <section className="shelf-intro" aria-labelledby="home-heading">
-          <div><h1 id="home-heading">Get things done.<br />Faster.</h1><p>Search or browse 22 practical tools. Everything works in your browser.</p></div>
+          <div><h1 id="home-heading">Get things done.<br />Faster.</h1><p>Search or browse 27 practical tools. Everything works in your browser.</p></div>
           <form className="shelf-search" onSubmit={(event) => { event.preventDefault(); searchRef.current?.focus(); }} role="search">
             <MagnifyingGlass size={34} aria-hidden="true" />
             <input ref={searchRef} onChange={(event) => setQuery(event.target.value)} placeholder="Search tools or type a command…" type="search" value={query} />

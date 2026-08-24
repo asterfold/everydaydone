@@ -25,6 +25,11 @@ const toolDetails = {
   'discount-calculator': { title: 'Discount Calculator', description: 'Calculate one or two sale discounts, total savings and the final price after optional tax.', category: 'Calculate', mark: '%', accent: 'yellow' },
   'salary-converter': { title: 'Salary Converter', description: 'Convert annual or hourly pay into monthly, weekly, daily and effective hourly amounts using your actual schedule.', category: 'Calculate', mark: '$/H', accent: 'green' },
   'time-zone-planner': { title: 'Time Zone Planner', description: 'Compare a date and time across major world cities, including daylight-saving changes on the selected day.', category: 'Convert', mark: 'TZ', accent: 'blue' },
+  'pdf-compressor': { title: 'PDF Compressor', description: 'Reduce a PDF for email or online forms by rebuilding each page at a chosen quality, entirely inside this browser.', category: 'Files', mark: 'PDF↓', accent: 'coral' },
+  'pdf-signer': { title: 'PDF Signer', description: 'Add a drawn or typed signature and optional date to a chosen PDF page without uploading the document.', category: 'Files', mark: 'SIGN', accent: 'violet' },
+  'images-pdf-converter': { title: 'Images & PDF', description: 'Combine JPG, PNG or WebP images into one PDF, or export every PDF page as a JPG image.', category: 'Files', mark: 'IMG↔PDF', accent: 'blue' },
+  'photo-privacy-cleaner': { title: 'Photo Privacy Cleaner', description: 'Create a clean copy of a photo without embedded location, date, camera or software metadata.', category: 'Files', mark: 'SAFE', accent: 'mint' },
+  'loan-extra-payment-calculator': { title: 'Loan Extra Payment Calculator', description: 'Compare a standard loan schedule with regular or one-time extra repayments and see the estimated time and interest saved.', category: 'Calculate', mark: '$↓', accent: 'green' },
 } as const;
 
 type Slug = keyof typeof toolDetails;

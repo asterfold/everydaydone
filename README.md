@@ -5,7 +5,7 @@
 **Free, open-source tools for everyday tasks.**<br>
 Calculate, convert, create, and work with files directly in your browser — no account required.
 
-[**Use EverydayDone online →**](https://everydaydone.williequ.chatgpt.site/) · [Request a tool](https://github.com/willieq1998-max/everydaydone/issues/new?template=tool-request.yml) · [Report a problem](https://github.com/willieq1998-max/everydaydone/issues/new?template=bug-report.yml) · [Download](#download-and-run-locally)
+[**Use EverydayDone online →**](https://everydaydone.williequ.chatgpt.site/) · [Request a tool](https://github.com/asterfold/everydaydone/issues/new?template=tool-request.yml) · [Report a problem](https://github.com/asterfold/everydaydone/issues/new?template=bug-report.yml) · [Download](#download-and-run-locally)
 
 ![EverydayDone — simple tools for everyday tasks](public/og.png)
 
@@ -13,7 +13,7 @@ Calculate, convert, create, and work with files directly in your browser — no 
 
 ## Quick navigation
 
-- [Browse all 22 tools](#tools)
+- [Browse all 27 tools](#tools)
 - [Request a new tool](#request-a-tool)
 - [Report a problem](#report-a-problem)
 - [Download and run locally](#download-and-run-locally)
@@ -43,6 +43,7 @@ Every tool below is available now on the free public website. Select a tool name
 | Calculate | [Recipe Scaler](https://everydaydone.williequ.chatgpt.site/tools/recipe-scaler) | Adjust ingredient quantities for a different number of servings. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/recipe-scaler) |
 | Calculate | [Discount Calculator](https://everydaydone.williequ.chatgpt.site/tools/discount-calculator) | Calculate savings, stacked discounts, tax, and the final price. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/discount-calculator) |
 | Calculate | [Salary Converter](https://everydaydone.williequ.chatgpt.site/tools/salary-converter) | Compare annual, monthly, weekly, daily, and hourly pay. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/salary-converter) |
+| Calculate | [Loan Extra Payment Calculator](https://everydaydone.williequ.chatgpt.site/tools/loan-extra-payment-calculator) | Estimate how extra repayments change interest and payoff time. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/loan-extra-payment-calculator) |
 | Convert | [Currency Converter](https://everydaydone.williequ.chatgpt.site/tools/currency-converter) | Convert major currencies using current reference rates. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/currency-converter) |
 | Convert | [Unit Converter](https://everydaydone.williequ.chatgpt.site/tools/unit-converter) | Convert length, weight, volume, temperature, area, and speed. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/unit-converter) |
 | Convert | [Time Zone Planner](https://everydaydone.williequ.chatgpt.site/tools/time-zone-planner) | Compare times across cities with daylight-saving changes handled. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/time-zone-planner) |
@@ -56,12 +57,16 @@ Every tool below is available now on the free public website. Select a tool name
 | Files | [HEIC Converter](https://everydaydone.williequ.chatgpt.site/tools/heic-converter) | Convert iPhone HEIC or HEIF photos to JPG or PNG locally. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/heic-converter) |
 | Files | [Photo & Form Resizer](https://everydaydone.williequ.chatgpt.site/tools/photo-form-resizer) | Prepare a JPG to exact dimensions and a maximum file size. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/photo-form-resizer) |
 | Files | [Move-In Condition Report](https://everydaydone.williequ.chatgpt.site/tools/move-in-condition-report) | Record room conditions and export a move-in report PDF. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/move-in-condition-report) |
+| Files | [PDF Compressor](https://everydaydone.williequ.chatgpt.site/tools/pdf-compressor) | Reduce scanned PDFs for email or online upload limits locally. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/pdf-compressor) |
+| Files | [PDF Signer](https://everydaydone.williequ.chatgpt.site/tools/pdf-signer) | Add a drawn or typed signature and date without uploading the PDF. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/pdf-signer) |
+| Files | [Images & PDF](https://everydaydone.williequ.chatgpt.site/tools/images-pdf-converter) | Combine images into a PDF or export PDF pages as JPG files. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/images-pdf-converter) |
+| Files | [Photo Privacy Cleaner](https://everydaydone.williequ.chatgpt.site/tools/photo-privacy-cleaner) | Remove embedded location, date, camera, and software details from a photo copy. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/photo-privacy-cleaner) |
 
 [Browse and search all tools on EverydayDone →](https://everydaydone.williequ.chatgpt.site/)
 
 ## Request a tool
 
-**Cannot find the tool you need? [Tell us what would help →](https://github.com/willieq1998-max/everydaydone/issues/new?template=tool-request.yml)**
+**Cannot find the tool you need? [Tell us what would help →](https://github.com/asterfold/everydaydone/issues/new?template=tool-request.yml)**
 
 You do not need to know how to code. Describe the real task in your own words, and we can help turn a useful idea into a working tool when it fits the project.
 
@@ -73,11 +78,11 @@ The request form asks:
 4. What result should it produce?
 5. Does the information need to stay on the device?
 
-You can also [browse existing tool requests](https://github.com/willieq1998-max/everydaydone/issues?q=is%3Aissue%20label%3Atool-request) and add your experience to an idea somebody has already suggested.
+You can also [browse existing tool requests](https://github.com/asterfold/everydaydone/issues?q=is%3Aissue%20label%3Atool-request) and add your experience to an idea somebody has already suggested.
 
 ## Report a problem
 
-If a tool gives the wrong result, does not open, or is confusing, [submit a bug report](https://github.com/willieq1998-max/everydaydone/issues/new?template=bug-report.yml). Please use made-up data and do not attach personal documents, passwords, or private information.
+If a tool gives the wrong result, does not open, or is confusing, [submit a bug report](https://github.com/asterfold/everydaydone/issues/new?template=bug-report.yml). Please use made-up data and do not attach personal documents, passwords, or private information.
 
 ## Download and run locally
 
@@ -85,8 +90,8 @@ For most people, the easiest option is to [use the public website](https://every
 
 To download the source code:
 
-- [Download the latest source ZIP](https://github.com/willieq1998-max/everydaydone/archive/refs/heads/main.zip)
-- [View published releases](https://github.com/willieq1998-max/everydaydone/releases)
+- [Download the latest source ZIP](https://github.com/asterfold/everydaydone/archive/refs/heads/main.zip)
+- [View published releases](https://github.com/asterfold/everydaydone/releases)
 - Or use GitHub's **Code → Download ZIP** button
 
 To run the downloaded source locally, install [Node.js 22.13 or newer](https://nodejs.org/), then run:
@@ -101,7 +106,7 @@ Open `http://localhost:3000` in your browser.
 Alternatively:
 
 ```bash
-git clone https://github.com/willieq1998-max/everydaydone.git
+git clone https://github.com/asterfold/everydaydone.git
 cd everydaydone
 npm ci
 npm run dev
