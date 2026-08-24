@@ -169,7 +169,7 @@ function CurrencyConverter() {
     if (from === to) return;
     const controller = new AbortController();
     const pair = `${from}-${to}`;
-    fetch(`https://api.frankfurter.dev/v2/rate/${from}/${to}?providers=ECB`, { signal: controller.signal })
+    fetch(`/api/rate?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`, { signal: controller.signal })
       .then((response) => { if (!response.ok) throw new Error('Rate unavailable'); return response.json(); })
       .then((data) => setQuote({ pair, rate: data.rate, date: data.date }))
       .catch((reason) => { if (reason.name !== 'AbortError') setQuote({ pair, rate: 0, date: '', error: 'We could not load the latest rate. Please try again.' }); });
