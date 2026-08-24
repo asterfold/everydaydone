@@ -5,7 +5,7 @@
 **Free, open-source tools for everyday tasks.**<br>
 Calculate, convert, create, and work with files directly in your browser — no account required.
 
-[**Use EverydayDone online →**](https://everydaydone.williequ.chatgpt.site/) · [Request a tool](https://github.com/asterfold/everydaydone/issues/new?template=tool-request.yml) · [Report a problem](https://github.com/asterfold/everydaydone/issues/new?template=bug-report.yml) · [Download](#download-and-run-locally)
+[**Use EverydayDone online →**](https://everydaydone.app/) · [Request a tool](https://github.com/asterfold/everydaydone/issues/new?template=tool-request.yml) · [Report a problem](https://github.com/asterfold/everydaydone/issues/new?template=bug-report.yml) · [Download](#download-and-run-locally)
 
 ![EverydayDone — simple tools for everyday tasks](public/og.png)
 
@@ -34,35 +34,35 @@ Every tool below is available now on the free public website. Select a tool name
 
 | Category | Tool | What it helps you do | Use online |
 | --- | --- | --- | --- |
-| Calculate | [GST Calculator](https://everydaydone.williequ.chatgpt.site/tools/gst-calculator) | Add Australian GST or work backwards from a GST-inclusive price. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/gst-calculator) |
-| Calculate | [Date Calculator](https://everydaydone.williequ.chatgpt.site/tools/date-calculator) | Compare dates, calculate age, or count weekdays. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/date-calculator) |
-| Calculate | [Fuel Cost Calculator](https://everydaydone.williequ.chatgpt.site/tools/fuel-cost-calculator) | Estimate fuel, trip cost, and each person's share. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/fuel-cost-calculator) |
-| Calculate | [Appliance Running Cost](https://everydaydone.williequ.chatgpt.site/tools/appliance-running-cost) | Estimate an appliance's hourly, weekly, monthly, and yearly electricity cost. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/appliance-running-cost) |
-| Calculate | [Best Value Comparator](https://everydaydone.williequ.chatgpt.site/tools/best-value-comparator) | Compare pack sizes and prices to find the better buy. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/best-value-comparator) |
-| Calculate | [Itemised Bill Splitter](https://everydaydone.williequ.chatgpt.site/tools/itemised-bill-splitter) | Assign items and divide tax, tips, and shared costs fairly. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/itemised-bill-splitter) |
-| Calculate | [Recipe Scaler](https://everydaydone.williequ.chatgpt.site/tools/recipe-scaler) | Adjust ingredient quantities for a different number of servings. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/recipe-scaler) |
-| Calculate | [Discount Calculator](https://everydaydone.williequ.chatgpt.site/tools/discount-calculator) | Calculate savings, stacked discounts, tax, and the final price. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/discount-calculator) |
-| Calculate | [Salary Converter](https://everydaydone.williequ.chatgpt.site/tools/salary-converter) | Compare annual, monthly, weekly, daily, and hourly pay. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/salary-converter) |
-| Calculate | [Loan Extra Payment Calculator](https://everydaydone.williequ.chatgpt.site/tools/loan-extra-payment-calculator) | Estimate how extra repayments change interest and payoff time. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/loan-extra-payment-calculator) |
-| Convert | [Currency Converter](https://everydaydone.williequ.chatgpt.site/tools/currency-converter) | Convert major currencies using current reference rates. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/currency-converter) |
-| Convert | [Unit Converter](https://everydaydone.williequ.chatgpt.site/tools/unit-converter) | Convert length, weight, volume, temperature, area, and speed. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/unit-converter) |
-| Convert | [Time Zone Planner](https://everydaydone.williequ.chatgpt.site/tools/time-zone-planner) | Compare times across cities with daylight-saving changes handled. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/time-zone-planner) |
-| Generate | [QR Code Generator](https://everydaydone.williequ.chatgpt.site/tools/qr-code-generator) | Create QR codes for links, Wi-Fi, and property information. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/qr-code-generator) |
-| Generate | [Decision Picker](https://everydaydone.williequ.chatgpt.site/tools/decision-picker) | Choose from a list, generate a number, or answer yes or no. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/decision-picker) |
-| Generate | [Password Generator](https://everydaydone.williequ.chatgpt.site/tools/password-generator) | Create a strong random password locally in the browser. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/password-generator) |
-| Generate | [Invoice Generator](https://everydaydone.williequ.chatgpt.site/tools/invoice-generator) | Create and download a clean itemised invoice PDF. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/invoice-generator) |
-| Files | [PDF Tools](https://everydaydone.williequ.chatgpt.site/tools/pdf-tools) | Extract, arrange, or keep only the PDF pages you need. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/pdf-tools) |
-| Files | [Merge PDF](https://everydaydone.williequ.chatgpt.site/tools/merge-pdf) | Combine several PDFs in your chosen order without uploading them. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/merge-pdf) |
-| Files | [Image Compressor](https://everydaydone.williequ.chatgpt.site/tools/image-compressor) | Resize, compress, and convert JPG, PNG, or WebP images. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/image-compressor) |
-| Files | [HEIC Converter](https://everydaydone.williequ.chatgpt.site/tools/heic-converter) | Convert iPhone HEIC or HEIF photos to JPG or PNG locally. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/heic-converter) |
-| Files | [Photo & Form Resizer](https://everydaydone.williequ.chatgpt.site/tools/photo-form-resizer) | Prepare a JPG to exact dimensions and a maximum file size. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/photo-form-resizer) |
-| Files | [Move-In Condition Report](https://everydaydone.williequ.chatgpt.site/tools/move-in-condition-report) | Record room conditions and export a move-in report PDF. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/move-in-condition-report) |
-| Files | [PDF Compressor](https://everydaydone.williequ.chatgpt.site/tools/pdf-compressor) | Reduce scanned PDFs for email or online upload limits locally. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/pdf-compressor) |
-| Files | [PDF Signer](https://everydaydone.williequ.chatgpt.site/tools/pdf-signer) | Add a drawn or typed signature and date without uploading the PDF. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/pdf-signer) |
-| Files | [Images & PDF](https://everydaydone.williequ.chatgpt.site/tools/images-pdf-converter) | Combine images into a PDF or export PDF pages as JPG files. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/images-pdf-converter) |
-| Files | [Photo Privacy Cleaner](https://everydaydone.williequ.chatgpt.site/tools/photo-privacy-cleaner) | Remove embedded location, date, camera, and software details from a photo copy. | [Open tool →](https://everydaydone.williequ.chatgpt.site/tools/photo-privacy-cleaner) |
+| Calculate | [GST Calculator](https://everydaydone.app/tools/gst-calculator) | Add Australian GST or work backwards from a GST-inclusive price. | [Open tool →](https://everydaydone.app/tools/gst-calculator) |
+| Calculate | [Date Calculator](https://everydaydone.app/tools/date-calculator) | Compare dates, calculate age, or count weekdays. | [Open tool →](https://everydaydone.app/tools/date-calculator) |
+| Calculate | [Fuel Cost Calculator](https://everydaydone.app/tools/fuel-cost-calculator) | Estimate fuel, trip cost, and each person's share. | [Open tool →](https://everydaydone.app/tools/fuel-cost-calculator) |
+| Calculate | [Appliance Running Cost](https://everydaydone.app/tools/appliance-running-cost) | Estimate an appliance's hourly, weekly, monthly, and yearly electricity cost. | [Open tool →](https://everydaydone.app/tools/appliance-running-cost) |
+| Calculate | [Best Value Comparator](https://everydaydone.app/tools/best-value-comparator) | Compare pack sizes and prices to find the better buy. | [Open tool →](https://everydaydone.app/tools/best-value-comparator) |
+| Calculate | [Itemised Bill Splitter](https://everydaydone.app/tools/itemised-bill-splitter) | Assign items and divide tax, tips, and shared costs fairly. | [Open tool →](https://everydaydone.app/tools/itemised-bill-splitter) |
+| Calculate | [Recipe Scaler](https://everydaydone.app/tools/recipe-scaler) | Adjust ingredient quantities for a different number of servings. | [Open tool →](https://everydaydone.app/tools/recipe-scaler) |
+| Calculate | [Discount Calculator](https://everydaydone.app/tools/discount-calculator) | Calculate savings, stacked discounts, tax, and the final price. | [Open tool →](https://everydaydone.app/tools/discount-calculator) |
+| Calculate | [Salary Converter](https://everydaydone.app/tools/salary-converter) | Compare annual, monthly, weekly, daily, and hourly pay. | [Open tool →](https://everydaydone.app/tools/salary-converter) |
+| Calculate | [Loan Extra Payment Calculator](https://everydaydone.app/tools/loan-extra-payment-calculator) | Estimate how extra repayments change interest and payoff time. | [Open tool →](https://everydaydone.app/tools/loan-extra-payment-calculator) |
+| Convert | [Currency Converter](https://everydaydone.app/tools/currency-converter) | Convert major currencies using current reference rates. | [Open tool →](https://everydaydone.app/tools/currency-converter) |
+| Convert | [Unit Converter](https://everydaydone.app/tools/unit-converter) | Convert length, weight, volume, temperature, area, and speed. | [Open tool →](https://everydaydone.app/tools/unit-converter) |
+| Convert | [Time Zone Planner](https://everydaydone.app/tools/time-zone-planner) | Compare times across cities with daylight-saving changes handled. | [Open tool →](https://everydaydone.app/tools/time-zone-planner) |
+| Generate | [QR Code Generator](https://everydaydone.app/tools/qr-code-generator) | Create QR codes for links, Wi-Fi, and property information. | [Open tool →](https://everydaydone.app/tools/qr-code-generator) |
+| Generate | [Decision Picker](https://everydaydone.app/tools/decision-picker) | Choose from a list, generate a number, or answer yes or no. | [Open tool →](https://everydaydone.app/tools/decision-picker) |
+| Generate | [Password Generator](https://everydaydone.app/tools/password-generator) | Create a strong random password locally in the browser. | [Open tool →](https://everydaydone.app/tools/password-generator) |
+| Generate | [Invoice Generator](https://everydaydone.app/tools/invoice-generator) | Create and download a clean itemised invoice PDF. | [Open tool →](https://everydaydone.app/tools/invoice-generator) |
+| Files | [PDF Tools](https://everydaydone.app/tools/pdf-tools) | Extract, arrange, or keep only the PDF pages you need. | [Open tool →](https://everydaydone.app/tools/pdf-tools) |
+| Files | [Merge PDF](https://everydaydone.app/tools/merge-pdf) | Combine several PDFs in your chosen order without uploading them. | [Open tool →](https://everydaydone.app/tools/merge-pdf) |
+| Files | [Image Compressor](https://everydaydone.app/tools/image-compressor) | Resize, compress, and convert JPG, PNG, or WebP images. | [Open tool →](https://everydaydone.app/tools/image-compressor) |
+| Files | [HEIC Converter](https://everydaydone.app/tools/heic-converter) | Convert iPhone HEIC or HEIF photos to JPG or PNG locally. | [Open tool →](https://everydaydone.app/tools/heic-converter) |
+| Files | [Photo & Form Resizer](https://everydaydone.app/tools/photo-form-resizer) | Prepare a JPG to exact dimensions and a maximum file size. | [Open tool →](https://everydaydone.app/tools/photo-form-resizer) |
+| Files | [Move-In Condition Report](https://everydaydone.app/tools/move-in-condition-report) | Record room conditions and export a move-in report PDF. | [Open tool →](https://everydaydone.app/tools/move-in-condition-report) |
+| Files | [PDF Compressor](https://everydaydone.app/tools/pdf-compressor) | Reduce scanned PDFs for email or online upload limits locally. | [Open tool →](https://everydaydone.app/tools/pdf-compressor) |
+| Files | [PDF Signer](https://everydaydone.app/tools/pdf-signer) | Add a drawn or typed signature and date without uploading the PDF. | [Open tool →](https://everydaydone.app/tools/pdf-signer) |
+| Files | [Images & PDF](https://everydaydone.app/tools/images-pdf-converter) | Combine images into a PDF or export PDF pages as JPG files. | [Open tool →](https://everydaydone.app/tools/images-pdf-converter) |
+| Files | [Photo Privacy Cleaner](https://everydaydone.app/tools/photo-privacy-cleaner) | Remove embedded location, date, camera, and software details from a photo copy. | [Open tool →](https://everydaydone.app/tools/photo-privacy-cleaner) |
 
-[Browse and search all tools on EverydayDone →](https://everydaydone.williequ.chatgpt.site/)
+[Browse and search all tools on EverydayDone →](https://everydaydone.app/)
 
 ## Request a tool
 
@@ -86,7 +86,7 @@ If a tool gives the wrong result, does not open, or is confusing, [submit a bug 
 
 ## Download and run locally
 
-For most people, the easiest option is to [use the public website](https://everydaydone.williequ.chatgpt.site/) without installing anything.
+For most people, the easiest option is to [use the public website](https://everydaydone.app/) without installing anything.
 
 To download the source code:
 

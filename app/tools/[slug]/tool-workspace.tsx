@@ -386,7 +386,7 @@ function escapeWifi(value: string) { return value.replace(/([\\;,:"])/g, '\\$1')
 
 function QRCodeGenerator() {
   const [mode, setMode] = useState<'text' | 'wifi' | 'property'>('text');
-  const [text, setText] = useState('https://everydaydone.williequ.chatgpt.site');
+  const [text, setText] = useState('https://everydaydone.app');
   const [ssid, setSsid] = useState('Guest Wi-Fi'); const [wifiPassword, setWifiPassword] = useState(''); const [security, setSecurity] = useState('WPA');
   const [property, setProperty] = useState('Property information'); const [contact, setContact] = useState(''); const [binDay, setBinDay] = useState(''); const [parking, setParking] = useState(''); const [notes, setNotes] = useState(''); const [helpUrl, setHelpUrl] = useState('');
   const [qrUrl, setQrUrl] = useState(''); const [status, setStatus] = useState('');

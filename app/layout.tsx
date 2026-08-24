@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
-
-const siteUrl = process.env.SITE_URL ?? 'http://localhost:3000';
+import { GITHUB_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from './site-config';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -15,20 +14,44 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: 'EverydayDone — Everyday tasks, simply done',
-  description: 'Fast, friendly everyday calculators and private file tools made for real life in Australia.',
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: 'EverydayDone contributors', url: GITHUB_URL }],
+  creator: 'EverydayDone contributors',
+  publisher: SITE_NAME,
+  keywords: ['free online tools', 'browser tools', 'PDF tools', 'image tools', 'calculators', 'open source'],
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: 'EverydayDone — Everyday tasks, simply done',
-    description: 'Fast, friendly everyday calculators and private file tools made for real life in Australia.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: SITE_NAME,
+    url: '/',
     images: [{ url: '/og.png', width: 1200, height: 630, alt: 'EverydayDone — Everyday tasks, simply done.' }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'EverydayDone — Everyday tasks, simply done',
-    description: 'Fast, friendly everyday calculators and private file tools made for real life in Australia.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: ['/og.png'],
+  },
+};
+
+const websiteStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  isAccessibleForFree: true,
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: SITE_URL,
+    sameAs: [GITHUB_URL],
   },
 };
 
@@ -42,6 +65,10 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <script
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteStructuredData) }}
+          type="application/ld+json"
+        />
         {children}
       </body>
     </html>
