@@ -130,7 +130,7 @@ When proposing a new dependency or network request, explain why it is needed and
 
 ## Privacy and data
 
-File-processing tools are designed to keep selected files in the browser. The Currency Converter requests current reference rates from [Frankfurter](https://www.frankfurter.app/), which publishes European Central Bank reference-rate data. Each tool page explains its data source, local-processing behavior, and important limitations.
+File-processing tools are designed to keep selected files in the browser. The Currency Converter requests current reference rates from [Frankfurter](https://www.frankfurter.app/), which publishes European Central Bank reference-rate data. The public site uses [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) for cookie-free, aggregate page-view statistics; tool inputs and selected files are not included. Each tool page explains its data source, local-processing behavior, and important limitations.
 
 Always review the result before using it for a financial, legal, tax, medical, or other important decision.
 

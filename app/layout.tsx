@@ -1,7 +1,14 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
-import { GITHUB_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from './site-config';
+import {
+  CLOUDFLARE_WEB_ANALYTICS_TOKEN,
+  GITHUB_URL,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from './site-config';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -70,6 +77,11 @@ export default function RootLayout({
           type="application/ld+json"
         />
         {children}
+        <script
+          data-cf-beacon={JSON.stringify({ token: CLOUDFLARE_WEB_ANALYTICS_TOKEN, spa: true })}
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+        />
       </body>
     </html>
   );

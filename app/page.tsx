@@ -167,7 +167,7 @@ export default function Home() {
           {visibleTools.length === 0 && <div className="shelf-empty"><CheckCircle size={32} aria-hidden="true" /><strong>No matching tool yet</strong><p>Try “PDF”, “convert”, “property” or “random”.</p><button onClick={() => { setQuery(''); setCategory('All tools'); }} type="button">Show all tools</button></div>}
         </section>
 
-        <footer className="shelf-footer"><p>Every tool runs in your browser. Your data never leaves your device.</p><p>Made for everyday tasks. <strong>Built with care.</strong></p></footer>
+        <footer className="shelf-footer"><p>Tool inputs and selected files are not stored. We use cookie-free, aggregate site analytics.</p><p>Made for everyday tasks. <strong>Built with care.</strong></p></footer>
       </div>
     </main>
   );
