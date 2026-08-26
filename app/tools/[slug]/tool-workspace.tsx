@@ -335,12 +335,25 @@ function countWeekdays(start: Date, end: Date) {
   return count;
 }
 
+function localDate(value: string) {
+  if (!value) return null;
+  const date = new Date(`${value}T00:00:00`);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
 function DateCalculator() {
   const [mode, setMode] = useState<'difference' | 'age' | 'workdays'>('difference');
   const [start, setStart] = useState('2026-01-01'); const [end, setEnd] = useState(today()); const [birth, setBirth] = useState('1990-01-01');
-  const startDate = new Date(`${start}T00:00:00`); const endDate = new Date(`${end}T00:00:00`); const days = Math.round(Math.abs(endDate.getTime() - startDate.getTime()) / 86400000);
-  const birthday = new Date(`${birth}T00:00:00`); const now = new Date(); let years = now.getFullYear() - birthday.getFullYear(); let months = now.getMonth() - birthday.getMonth(); let dateDays = now.getDate() - birthday.getDate(); if (dateDays < 0) { months--; dateDays += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); } if (months < 0) { years--; months += 12; }
-  return <div className="date-tool"><fieldset className="segmented three"><legend className="sr-only">Date calculation</legend><button className={mode === 'difference' ? 'active' : ''} onClick={() => setMode('difference')} type="button">Date difference</button><button className={mode === 'age' ? 'active' : ''} onClick={() => setMode('age')} type="button">Exact age</button><button className={mode === 'workdays' ? 'active' : ''} onClick={() => setMode('workdays')} type="button">Weekdays</button></fieldset><div className="calculator-layout">{mode === 'age' ? <div className="input-panel"><label>Date of birth<input max={today()} onChange={(e) => setBirth(e.target.value)} type="date" value={birth} /></label></div> : <div className="input-panel two-fields"><label>Start date<input onChange={(e) => setStart(e.target.value)} type="date" value={start} /></label><label>End date<input onChange={(e) => setEnd(e.target.value)} type="date" value={end} /></label></div>}<div className="result-panel"><p className="panel-label">Your result</p>{mode === 'age' ? <><p className="big-result">{years} years</p><Result label="Months" value={String(months)} /><Result label="Days" value={String(dateDays)} /></> : mode === 'workdays' ? <><p className="big-result">{countWeekdays(startDate, endDate)} weekdays</p><p className="result-note">Counts Monday to Friday, including the start and end date. Public holidays are not removed.</p></> : <><p className="big-result">{days.toLocaleString('en-AU')} days</p><Result label="Complete weeks" value={Math.floor(days / 7).toLocaleString('en-AU')} /><Result label="Remaining days" value={String(days % 7)} /></>}</div></div></div>;
+  const startDate = localDate(start); const endDate = localDate(end); const birthday = localDate(birth);
+  const days = startDate && endDate ? Math.round(Math.abs(endDate.getTime() - startDate.getTime()) / 86400000) : null;
+  const now = new Date(); let years = 0; let months = 0; let dateDays = 0;
+  if (birthday) {
+    years = now.getFullYear() - birthday.getFullYear(); months = now.getMonth() - birthday.getMonth(); dateDays = now.getDate() - birthday.getDate();
+    if (dateDays < 0) { months--; dateDays += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+    if (months < 0) { years--; months += 12; }
+  }
+  const missingDate = <p className="empty-result">Choose a valid date to see the result.</p>;
+  return <div className="date-tool"><fieldset className="segmented three"><legend className="sr-only">Date calculation</legend><button className={mode === 'difference' ? 'active' : ''} onClick={() => setMode('difference')} type="button">Date difference</button><button className={mode === 'age' ? 'active' : ''} onClick={() => setMode('age')} type="button">Exact age</button><button className={mode === 'workdays' ? 'active' : ''} onClick={() => setMode('workdays')} type="button">Weekdays</button></fieldset><div className="calculator-layout">{mode === 'age' ? <div className="input-panel"><label>Date of birth<input max={today()} onChange={(e) => setBirth(e.target.value)} type="date" value={birth} /></label></div> : <div className="input-panel two-fields"><label>Start date<input onChange={(e) => setStart(e.target.value)} type="date" value={start} /></label><label>End date<input onChange={(e) => setEnd(e.target.value)} type="date" value={end} /></label></div>}<div className="result-panel"><p className="panel-label">Your result</p>{mode === 'age' ? birthday ? <><p className="big-result">{years} years</p><Result label="Months" value={String(months)} /><Result label="Days" value={String(dateDays)} /></> : missingDate : mode === 'workdays' ? startDate && endDate ? <><p className="big-result">{countWeekdays(startDate, endDate)} weekdays</p><p className="result-note">Counts Monday to Friday, including the start and end date. Public holidays are not removed.</p></> : missingDate : days === null ? missingDate : <><p className="big-result">{days.toLocaleString('en-AU')} days</p><Result label="Complete weeks" value={Math.floor(days / 7).toLocaleString('en-AU')} /><Result label="Remaining days" value={String(days % 7)} /></>}</div></div></div>;
 }
 
 function FuelCalculator() {
