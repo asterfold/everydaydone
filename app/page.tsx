@@ -3,6 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowsLeftRight,
+  ArrowDown,
+  ArrowUpRight,
+  HandTap,
+  DeviceMobile,
   Calculator,
   CalendarBlank,
   CheckCircle,
@@ -33,6 +37,7 @@ import {
   Bank,
 } from '@phosphor-icons/react';
 import Brand from './brand';
+import { products, type Product } from './products';
 
 const toolIcons = {
   gst: Calculator,
@@ -134,22 +139,37 @@ export default function Home() {
   return (
     <main className="shelf-page">
       <header className="shelf-topbar">
-        <div className="shelf-brand"><Brand /><p>Simple tools for everyday tasks.</p></div>
-        <div className="shelf-trust" aria-label="Product promises">
-          <span><ShieldCheck size={20} aria-hidden="true" />No account required</span>
-          <span><FolderOpen size={20} aria-hidden="true" />Files stay on this device</span>
-        </div>
+        <div className="shelf-brand"><Brand /><p>Small apps. Useful tools.</p></div>
+        <nav className="portfolio-nav" aria-label="Main navigation">
+          <a href="#apps">Our apps</a>
+          <a href="#web-tools">Web tools</a>
+          <a href="mailto:support@everydaydone.app">Support</a>
+        </nav>
       </header>
 
       <div className="shelf-shell">
-        <section className="shelf-intro" aria-labelledby="home-heading">
-          <div><h1 id="home-heading">Get things done.<br />Faster.</h1><p>Search or browse 27 practical tools. Everything works in your browser.</p></div>
+        <section className="portfolio-intro" aria-labelledby="home-heading">
+          <div className="portfolio-kicker"><DeviceMobile size={17} aria-hidden="true" /> MADE FOR EVERYDAY LIFE</div>
+          <div className="portfolio-intro-content">
+            <div><h1 id="home-heading">Everyday life.<br /><span>Simply done.</span></h1><p>Discover a family of helpful Android apps and free browser tools. Spend less time on little tasks and more time on what matters.</p></div>
+            <div className="portfolio-actions"><a className="portfolio-primary" href="#apps">Explore our apps <ArrowDown size={18} aria-hidden="true" /></a><a className="portfolio-secondary" href="#web-tools">Use free web tools <ArrowDown size={18} aria-hidden="true" /></a></div>
+          </div>
+        </section>
+
+        <section className="portfolio-section" id="apps" aria-labelledby="apps-heading">
+          <div className="portfolio-section-heading"><div><p className="portfolio-section-label">THE EVERYDAYDONE FAMILY</p><h2 id="apps-heading">Our apps</h2><p>Thoughtful apps for the things you do every day. Visit each product website to learn more.</p></div><span className="portfolio-count">{products.length} Android apps</span></div>
+          <div className="portfolio-grid">{products.map((product) => <ProductCard key={product.name} product={product} />)}</div>
+        </section>
+
+        <section className="portfolio-tools-section" id="web-tools" aria-labelledby="tools-heading">
+        <div className="shelf-intro">
+          <div><p className="portfolio-section-label">READY WHEN YOU ARE</p><h2 id="tools-heading">Free web tools</h2><p>Search or browse {tools.length} practical tools. No account required.</p></div>
           <form className="shelf-search" onSubmit={(event) => { event.preventDefault(); searchRef.current?.focus(); }} role="search">
             <MagnifyingGlass size={34} aria-hidden="true" />
-            <input ref={searchRef} onChange={(event) => setQuery(event.target.value)} placeholder="Search tools or type a command…" type="search" value={query} />
+            <input ref={searchRef} onChange={(event) => setQuery(event.target.value)} aria-label="Search web tools" placeholder="Search tools or type a command…" type="search" value={query} />
             <button type="submit">Search <kbd>⌘K</kbd></button>
           </form>
-        </section>
+        </div>
 
         <nav className="shelf-filters" aria-label="Tool categories">
           {(['All tools', ...categories.map((item) => item.name)] as Category[]).map((item) => (
@@ -167,10 +187,21 @@ export default function Home() {
           {visibleTools.length === 0 && <div className="shelf-empty"><CheckCircle size={32} aria-hidden="true" /><strong>No matching tool yet</strong><p>Try “PDF”, “convert”, “property” or “random”.</p><button onClick={() => { setQuery(''); setCategory('All tools'); }} type="button">Show all tools</button></div>}
         </section>
 
-        <footer className="shelf-footer"><p>Tool inputs and selected files are not stored. We use cookie-free, aggregate site analytics.</p><p>Made for everyday tasks. <strong>Built with care.</strong></p></footer>
+        <div className="shelf-trust portfolio-web-trust" aria-label="Browser tool privacy"><span><ShieldCheck size={20} aria-hidden="true" />No account required for web tools</span><span><FolderOpen size={20} aria-hidden="true" />Selected files stay on this device</span></div>
+        </section>
+        <footer className="shelf-footer portfolio-footer"><p>Browser tool inputs and selected files are not stored. We use cookie-free, aggregate site analytics.</p><p>Questions? <a href="mailto:support@everydaydone.app">Contact support</a> · <strong>Built with care.</strong></p></footer>
       </div>
     </main>
   );
+}
+
+function ProductCard({ product }: { product: Product }) {
+  const content = <><div className="portfolio-card-top"><div className="portfolio-app-icon">{product.icon ? (
+      // The small, first-party app icons are served as static assets, including SVGs.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={product.icon} alt="" width={64} height={64} />
+    ) : <HandTap size={34} weight="duotone" aria-hidden="true" />}</div><span className="portfolio-app-category">{product.category}</span></div><h3>{product.name}</h3><p>{product.description}</p><span className="portfolio-card-action">{product.href ? <>Visit website <ArrowUpRight size={17} aria-hidden="true" /></> : 'Coming soon'}</span></>;
+  return product.href ? <a className="portfolio-card" href={product.href} aria-label={`Visit ${product.name} website`}>{content}</a> : <article className="portfolio-card portfolio-card-upcoming">{content}</article>;
 }
 
 function ToolBand({ group, tools: groupTools }: { group: (typeof categories)[number]; tools: readonly Tool[] }) {

@@ -5,7 +5,7 @@ export const SITE_NAME = 'EverydayDone';
 export const SITE_TITLE = 'EverydayDone — Everyday tasks, simply done';
 
 export const SITE_DESCRIPTION =
-  'Free, open-source calculators and private browser tools for PDFs, images, conversions and everyday tasks. No account required.';
+  'Explore EverydayDone Android apps and 27 free, open-source calculators and private browser tools for everyday tasks. No account is required for browser tools.';
 
 export const GITHUB_URL = 'https://github.com/asterfold/everydaydone';
 

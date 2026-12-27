@@ -780,3 +780,49 @@ textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(40, 85, 2
   .privacy-removes strong { grid-column: auto; }
   .loan-payoff { grid-template-columns: 1fr; }
 }
+
+
+/* EverydayDone product hub; the existing browser-tool shelf remains independent. */
+.portfolio-nav { display: flex; align-items: center; gap: 26px; color: var(--shelf-ink); font-size: 13px; white-space: nowrap; }
+.portfolio-nav a:hover, .portfolio-nav a:focus-visible, .portfolio-footer a:hover { color: var(--shelf-blue); }
+.portfolio-intro { background: linear-gradient(116deg, #eef4ff 0%, #f7faff 65%, #fff 100%); border: 1px solid #dbe6f7; border-radius: 18px; padding: clamp(24px, 4vw, 56px); margin: 0 0 42px; }
+.portfolio-kicker, .shelf-page .portfolio-section-label { display: flex; align-items: center; gap: 8px; color: #2858bb; font-size: 11px; font-weight: 750; letter-spacing: .11em; line-height: 1.4; margin: 0 0 12px; text-transform: uppercase; }
+.portfolio-intro-content { align-items: end; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr) auto; }
+.portfolio-intro h1 { color: var(--shelf-ink); font-size: clamp(47px, 6.2vw, 83px); font-weight: 720; line-height: .98; letter-spacing: -.06em; margin: 12px 0 18px; }
+.portfolio-intro h1 span { color: var(--shelf-blue); }
+.portfolio-intro p { color: #50627e; max-width: 550px; font-size: clamp(14px, 1.3vw, 17px); line-height: 1.6; margin: 0; }
+.portfolio-actions { display: flex; flex-direction: column; gap: 10px; width: 215px; }
+.portfolio-actions a { align-items: center; border: 1px solid #c8d7ee; border-radius: 9px; display: flex; justify-content: space-between; min-height: 48px; padding: 0 16px; font-size: 13px; font-weight: 700; transition: background 150ms ease; }
+.portfolio-primary { color: #fff; background: var(--shelf-blue); border-color: var(--shelf-blue) !important; }
+.portfolio-primary:hover { background: #174cbf; }
+.portfolio-secondary { color: var(--shelf-ink); background: #fff; }
+.portfolio-secondary:hover { background: #eef4ff; }
+.portfolio-section, .portfolio-tools-section { scroll-margin-top: 22px; }
+.portfolio-section { margin-bottom: 44px; }
+.portfolio-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+.portfolio-section-heading h2, .portfolio-tools-section .shelf-intro h2 { color: var(--shelf-ink); font-size: clamp(29px, 3.1vw, 40px); font-weight: 720; letter-spacing: -.045em; line-height: 1.12; margin: 0; }
+.portfolio-section-heading p:not(.portfolio-section-label) { color: #59657d; margin: 8px 0 0; line-height: 1.5; font-size: 14px; }
+.portfolio-count { color: #63718a; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.portfolio-card { background: #fff; border: 1px solid var(--shelf-line); border-radius: 12px; display: flex; flex-direction: column; min-width: 0; padding: 19px 20px 17px; min-height: 190px; transition: border 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+a.portfolio-card:hover { border-color: #96abd0; box-shadow: 0 8px 25px rgba(25, 56, 110, .08); transform: translateY(-2px); }
+.portfolio-card:focus-visible, .portfolio-nav a:focus-visible, .portfolio-actions a:focus-visible { outline: 3px solid rgba(40,99,223,.5); outline-offset: 3px; }
+.portfolio-card-top { display:flex; align-items: center; justify-content: space-between; gap: 10px; }
+.portfolio-app-icon { width: 58px; height: 58px; background: #edf3ff; border-radius: 13px; display: grid; place-items: center; overflow: hidden; color: var(--shelf-blue); flex-shrink: 0; }
+.portfolio-app-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.portfolio-app-category { font-size: 11px; font-weight: 650; color: #5a6b83; background: #f3f6fa; border-radius: 999px; padding: 5px 9px; white-space: nowrap; }
+.portfolio-card h3 { color: var(--shelf-ink); font-size: 20px; font-weight: 710; letter-spacing: -.02em; margin: 14px 0 6px; line-height: 1.2; }
+.portfolio-card > p { color: #54647c; font-size: 13px; line-height: 1.55; margin: 0 0 14px; }
+.portfolio-card-action { color: var(--shelf-blue); font-size: 13px; font-weight: 700; display:flex; justify-content: space-between; align-items: center; margin-top: auto; }
+.portfolio-card-upcoming { background: #f9fbfe; }
+.portfolio-card-upcoming .portfolio-card-action { color: #66758e; }
+.portfolio-tools-section { border-top: 1px solid var(--shelf-line); padding-top: 31px; }
+.portfolio-tools-section .shelf-intro { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); margin-bottom: 18px; }
+.portfolio-web-trust { flex-wrap: wrap; margin-top: 20px; padding-bottom: 8px; }
+.portfolio-web-trust span:first-child { padding-left: 0; }
+.portfolio-footer { margin-top: 25px; min-height: 68px; padding-bottom: 20px; gap: 16px; }
+.portfolio-footer a { color: var(--shelf-blue); font-weight: 650; }
+@media (max-width: 950px) { .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .portfolio-intro-content { align-items: start; grid-template-columns: minmax(0, 1fr); } .portfolio-actions { flex-direction: row; width: auto; } .portfolio-actions a { gap: 14px; } .portfolio-tools-section .shelf-intro { grid-template-columns: 1fr; gap: 18px; } }
+@media (max-width: 760px) { .portfolio-nav { justify-content: space-between; gap: 18px; width: 100%; } .portfolio-intro { margin-bottom: 32px; } .portfolio-section { margin-bottom: 32px; } .portfolio-section-heading { align-items: start; flex-direction: column; gap: 6px; } .portfolio-web-trust { gap: 12px; } .portfolio-web-trust span + span { margin: 0; border: 0; padding: 0; } }
+@media (max-width: 510px) { .portfolio-grid { grid-template-columns: 1fr; } .portfolio-card { min-height: 0; } .portfolio-actions { flex-direction: column; } .portfolio-intro h1 { font-size: clamp(38px, 10vw, 51px); } .portfolio-card > p { margin-bottom: 12px; } }
+@media (prefers-reduced-motion: reduce) { .portfolio-card, .portfolio-actions a { transition: none; } a.portfolio-card:hover { transform: none; } }

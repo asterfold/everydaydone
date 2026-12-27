@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'EverydayDone contributors', url: GITHUB_URL }],
   creator: 'EverydayDone contributors',
   publisher: SITE_NAME,
-  keywords: ['free online tools', 'browser tools', 'PDF tools', 'image tools', 'calculators', 'open source'],
+  keywords: ['free online tools', 'browser tools', 'PDF tools', 'image tools', 'calculators', 'open source', 'Android apps', 'EverydayDone apps'],
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
   openGraph: {
